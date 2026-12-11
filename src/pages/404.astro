@@ -1,0 +1,117 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import NimboIllustration from '@/components/ui/NimboIllustration.astro';
+import ServiceIcon from '@/components/ui/ServiceIcon.astro';
+import { SERVICES } from '@/data/services';
+---
+
+<BaseLayout
+  title="404 — Nimbo+ se perdió entre las nubes | SoftPlus GT"
+  description="La ruta solicitada no existe. Regresa al inicio o explora las 6 corrientes tecnológicas de SoftPlus GT."
+  noindex={true}
+>
+  <section class="section">
+    <div class="container-narrow">
+      <div class="not-found surface-card">
+        <NimboIllustration pose="piensa" size={200} />
+        <span class="mono-tag">ERROR 404 · COORDENADA FUERA DE RADAR</span>
+        <h1>Nimbo+ se perdió <span class="text-gradient">entre las nubes.</span></h1>
+        <p>
+          La página que buscas cambió de altitud o no existe. Usa cualquiera de nuestras rutas verificadas para retomar el vuelo:
+        </p>
+
+        <div class="nf-actions">
+          <a href="/" class="btn btn-primary">
+            Volver al inicio
+            <ServiceIcon name="arrow-right" size={17} />
+          </a>
+          <a href="/contacto" class="btn btn-secondary">
+            Hablar con nosotros
+          </a>
+        </div>
+
+        <div class="nf-pills-wrap">
+          <span class="mono-tag">IR DIRECTO A UN SERVICIO:</span>
+          <div class="nf-pills">
+            {SERVICES.map((srv) => (
+              <a href={`/servicios/${srv.slug}`} class="nf-pill">
+                <span>{srv.number}</span> {srv.shortTitle}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding: clamp(2rem, 5vw, 3.5rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.9rem;
+    border-color: var(--border-medium);
+  }
+
+  .not-found h1 {
+    font-size: var(--text-3xl);
+    margin: 0;
+  }
+
+  .not-found p {
+    max-width: 48ch;
+    margin-bottom: 0.75rem;
+  }
+
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .nf-pills-wrap {
+    width: 100%;
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .nf-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .nf-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.42rem 0.85rem;
+    border-radius: var(--radius-pill);
+    background: var(--bg-surface-2);
+    border: 1px solid var(--border-subtle);
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    transition: border-color var(--duration-fast) ease, color var(--duration-fast) ease;
+  }
+
+  .nf-pill:hover {
+    border-color: var(--accent-cyan);
+    color: var(--text-primary);
+  }
+
+  .nf-pill span {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent-cyan);
+  }
+</style>

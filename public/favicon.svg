@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="sp-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#07132A"/>
+      <stop offset="100%" stop-color="#030712"/>
+    </linearGradient>
+    <linearGradient id="sp-cloud" x1="10" y1="18" x2="54" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06F0FF"/>
+      <stop offset="50%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#sp-bg)"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1.5"/>
+  <path d="M22.5 44H42.5C47.7467 44 52 39.7467 52 34.5C52 29.5913 48.2735 25.5529 43.4926 25.052C41.8058 19.8007 36.8851 16 31.08 16C23.9003 16 18.08 21.8203 18.08 29C18.08 29.381 18.0964 29.7582 18.1285 30.1308C14.6223 31.2819 12 34.5818 12 38.48C12 41.5286 14.4714 44 17.52 44H22.5Z" stroke="url(#sp-cloud)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M33 28.5V37.5M28.5 33H37.5" stroke="#EAFCFF" stroke-width="3.4" stroke-linecap="round"/>
+</svg>

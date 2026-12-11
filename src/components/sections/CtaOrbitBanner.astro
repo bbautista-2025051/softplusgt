@@ -1,0 +1,88 @@
+---
+import ServiceIcon from '@/components/ui/ServiceIcon.astro';
+import { SITE_CONFIG } from '@/data/site';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  lead?: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+}
+
+const {
+  title = '¿Listo para transformar tu empresa?',
+  lead = 'Hablemos de tu proyecto en Ciudad de Guatemala — propuesta clara por escrito en menos de 24 horas.',
+  primaryLabel = 'Contactar Especialista',
+  primaryHref = '/contacto',
+  secondaryLabel = 'Conocer a Nimbo+',
+  secondaryHref = '/nimbo',
+} = Astro.props;
+---
+
+<section class="cta-bar-section">
+  <div class="container">
+    <!-- Replicating Image 2's Crisp Horizontal White Bottom CTA Bar -->
+    <div class="cta-horizontal-bar surface-card" data-reveal>
+      <div class="cta-bar-copy">
+        <h2>{title}</h2>
+        <p>{lead}</p>
+      </div>
+
+      <div class="cta-bar-actions">
+        <a href={primaryHref} class="btn btn-primary">
+          {primaryLabel}
+        </a>
+        <a href={secondaryHref} class="btn btn-secondary">
+          {secondaryLabel}
+        </a>
+        <a
+          href={SITE_CONFIG.contact.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-whatsapp"
+        >
+          <ServiceIcon name="whatsapp" size={17} />
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-bar-section {
+    padding-block: clamp(2rem, 4vw, 3.25rem);
+  }
+
+  .cta-horizontal-bar {
+    padding: clamp(1.5rem, 3vw, 2.15rem) clamp(1.5rem, 3.5vw, 2.5rem);
+    border-radius: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    background: #FFFFFF;
+  }
+
+  .cta-bar-copy h2 {
+    font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+    color: var(--sp-navy);
+    margin-bottom: 0.25rem;
+  }
+
+  .cta-bar-copy p {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--text-muted);
+  }
+
+  .cta-bar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+  }
+</style>

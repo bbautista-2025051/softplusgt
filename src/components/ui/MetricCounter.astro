@@ -1,0 +1,71 @@
+---
+import type { MetricItem } from '@/data/site';
+
+interface Props {
+  metrics: MetricItem[];
+}
+
+const { metrics } = Astro.props;
+---
+
+<div class="metrics-grid">
+  {metrics.map((metric, idx) => {
+    const finalText = metric.displayStatic
+      ? metric.displayStatic
+      : `${metric.prefix || ''}${metric.target}${metric.unitPlural || metric.suffix || ''}`;
+    return (
+      <article class="metric-card surface-card" data-reveal style={`--reveal-delay: ${idx * 75}ms`}>
+        <div
+          class="metric-value text-gradient"
+          data-counter={!metric.displayStatic ? 'true' : 'false'}
+          data-target={metric.target}
+          data-prefix={metric.prefix || ''}
+          data-suffix={metric.suffix || ''}
+          data-singular={metric.unitSingular || ''}
+          data-plural={metric.unitPlural || ''}
+        >
+          {finalText}
+        </div>
+        <h3 class="metric-label">{metric.label}</h3>
+        <p class="metric-desc">{metric.description}</p>
+      </article>
+    );
+  })}
+</div>
+
+<style>
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.15rem;
+  }
+
+  .metric-card {
+    padding: 1.55rem;
+    background: #FFFFFF;
+  }
+
+  .metric-value {
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 3.5vw, 2.85rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 0.55rem;
+  }
+
+  .metric-label {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--sp-navy);
+    margin-bottom: 0.3rem;
+  }
+
+  .metric-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.48;
+  }
+</style>

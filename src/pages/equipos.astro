@@ -1,0 +1,229 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/ui/Breadcrumb.astro';
+import ServiceIcon from '@/components/ui/ServiceIcon.astro';
+import CtaOrbitBanner from '@/components/sections/CtaOrbitBanner.astro';
+import { EQUIPMENT_HERO, EQUIPMENT_CATEGORIES, EQUIPMENT_PILLARS } from '@/data/equipment';
+---
+
+<BaseLayout
+  title="Equipos y Hardware Empresarial Listo para Trabajar | SoftPlus GT"
+  description="Venta, configuración, licenciamiento y migración de datos en equipo tecnológico empresarial (Lenovo, HP, servidores y redes) en Ciudad de Guatemala."
+  canonicalPath="/equipos"
+>
+  <section class="section page-intro">
+    <div class="container">
+      <Breadcrumb items={[{ label: 'Equipos' }]} />
+
+      <div class="section-header" data-reveal>
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>{EQUIPMENT_HERO.eyebrow}</span>
+        </div>
+        <h1 class="section-title page-title">
+          El hardware que <span class="text-gradient">despega contigo.</span>
+        </h1>
+        <p class="section-lead">{EQUIPMENT_HERO.lead}</p>
+      </div>
+
+      <!-- 4 Readiness Pillars -->
+      <div class="pillars-grid">
+        {EQUIPMENT_PILLARS.map((pillar, idx) => (
+          <article class="surface-card pillar-card" data-reveal style={`--reveal-delay: ${idx * 75}ms`}>
+            <div class="pillar-top">
+              <span class="mono-tag">GARANTÍA {pillar.code}</span>
+              <span class="pillar-check"><ServiceIcon name="check" size={16} /></span>
+            </div>
+            <h2>{pillar.title}</h2>
+            <p>{pillar.detail}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Enterprise Hardware Categories -->
+  <section class="section section-divider" aria-labelledby="lineas-hardware-heading">
+    <div class="container">
+      <div class="split-top" data-reveal>
+        <div class="section-header" style="margin-bottom: 0;">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>4 líneas de equipamiento · Lenovo · HP · Redes</span>
+          </div>
+          <h2 id="lineas-hardware-heading" class="section-title">
+            Dimensionado para la carga real <span class="text-gradient">de cada puesto.</span>
+          </h2>
+        </div>
+        <a href="/contacto?servicio=equipos" class="btn btn-primary">
+          Cotizar equipamiento
+          <ServiceIcon name="arrow-right" size={17} />
+        </a>
+      </div>
+
+      <div class="equip-grid">
+        {EQUIPMENT_CATEGORIES.map((cat, idx) => (
+          <article
+            id={cat.slug}
+            class="surface-card equip-card"
+            data-reveal
+            style={`--reveal-delay: ${idx * 85}ms`}
+          >
+            <div class="equip-head">
+              <span class="mono-tag">LÍNEA {cat.code}</span>
+              <ServiceIcon name="hardware" size={22} />
+            </div>
+            <h3>{cat.title}</h3>
+            <p class="equip-ideal"><strong>Ideal para:</strong> {cat.idealFor}</p>
+            <p class="equip-desc">{cat.description}</p>
+
+            <ul class="equip-specs">
+              {cat.specs.map((spec) => (
+                <li>
+                  <ServiceIcon name="check" size={15} />
+                  <span>{spec}</span>
+                </li>
+              ))}
+            </ul>
+
+            <a href="/contacto?servicio=equipos" class="equip-cta">
+              Solicitar propuesta de esta línea
+              <ServiceIcon name="arrow-right" size={15} />
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaOrbitBanner
+    eyebrow="Renovación sin dolores de cabeza"
+    title="¿Vas a renovar computadoras, servidores o la red de tu oficina?"
+    lead="Te asesoramos para no comprar de más ni quedarte corto, y entregamos cada estación lista para producir desde el primer día."
+    primaryLabel="Cotizar equipo tecnológico"
+    primaryHref="/contacto?servicio=equipos"
+  />
+</BaseLayout>
+
+<style>
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+    gap: 1.1rem;
+  }
+
+  .pillar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.65rem;
+  }
+
+  .pillar-check {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(16, 185, 129, 0.14);
+    color: var(--accent-emerald);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pillar-card h2 {
+    font-size: 1.22rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .pillar-card p {
+    margin: 0;
+    font-size: 0.89rem;
+    color: var(--text-muted);
+  }
+
+  .split-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .equip-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+  }
+
+  @media (min-width: 860px) {
+    .equip-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .equip-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .equip-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--accent-cyan);
+    margin-bottom: 0.75rem;
+  }
+
+  .equip-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .equip-ideal {
+    font-size: 0.86rem;
+    color: var(--accent-sky);
+    margin-bottom: 0.75rem;
+  }
+
+  .equip-desc {
+    font-size: 0.94rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .equip-specs {
+    list-style: none;
+    margin: 0 0 1.4rem 0;
+    padding: 1rem;
+    border-radius: 12px;
+    background: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+    display: grid;
+    gap: 0.65rem;
+    flex: 1;
+  }
+
+  .equip-specs li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+
+  .equip-specs svg {
+    color: var(--accent-emerald);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .equip-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--accent-cobalt);
+  }
+</style>

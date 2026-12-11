@@ -1,0 +1,90 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/ui/Breadcrumb.astro';
+import { SITE_CONFIG } from '@/data/site';
+---
+
+<BaseLayout
+  title="Política de Privacidad | SoftPlus GT"
+  description="Política de privacidad y tratamiento de datos de Software Plus (SoftPlus GT), Ciudad de Guatemala."
+  canonicalPath="/privacidad"
+>
+  <section class="section page-intro">
+    <div class="container-narrow">
+      <Breadcrumb items={[{ label: 'Privacidad' }]} />
+
+      <article class="legal-doc surface-card" data-reveal>
+        <span class="mono-tag">ÚLTIMA ACTUALIZACIÓN: AGOSTO DE 2026</span>
+        <h1>Política de Privacidad</h1>
+        <p class="lead">
+          En <strong>{SITE_CONFIG.legalName}</strong> ({SITE_CONFIG.brandName}), con sede en {SITE_CONFIG.contact.addressShort}, respetamos la confidencialidad de quienes nos contactan y operamos bajo el principio de mínima recolección de datos.
+        </p>
+
+        <h2>1. Responsable del tratamiento</h2>
+        <p>
+          El responsable de los datos enviados a través de este sitio web es <strong>{SITE_CONFIG.legalName}</strong>, ubicada en {SITE_CONFIG.contact.addressShort}, {SITE_CONFIG.contact.region}. Canal oficial de contacto: <a href={SITE_CONFIG.contact.emailHref}>{SITE_CONFIG.contact.email}</a> y teléfono <a href={SITE_CONFIG.contact.phoneHref}>{SITE_CONFIG.contact.phoneDisplay}</a>.
+        </p>
+
+        <h2>2. Datos que recopilamos</h2>
+        <p>
+          Recopilamos únicamente la información que decides enviarnos voluntariamente mediante nuestro formulario de contacto o canales directos: nombre completo, empresa (opcional), teléfono (opcional), correo electrónico, servicio de interés y descripción de tu proyecto.
+        </p>
+
+        <h2>3. Uso de la información y prohibición de entrenamiento de IA</h2>
+        <p>
+          Utilizamos tus datos exclusivamente para responder a tu consulta, preparar propuestas técnicas o comerciales solicitadas y dar seguimiento a la relación profesional. <strong>No vendemos tus datos a terceros ni utilizamos la información de tus consultas o proyectos para entrenar modelos públicos de inteligencia artificial.</strong>
+        </p>
+
+        <h2>4. Cookies y rastreo</h2>
+        <p>
+          Este sitio web no utiliza cookies de publicidad comportamental ni rastreadores invasivos de terceros para perfilar visitantes.
+        </p>
+
+        <h2>5. Plazo de conservación</h2>
+        <p>
+          Conservamos los datos de contacto comercial por un plazo máximo de <strong>2 años</strong> contados desde la última interacción, salvo que exista una relación contractual activa o una obligación legal que requiera conservarlos por mayor tiempo.
+        </p>
+
+        <h2>6. Tus derechos</h2>
+        <p>
+          Puedes solicitar en cualquier momento el acceso, rectificación, actualización o eliminación definitiva de tus datos escribiendo directamente a <a href={SITE_CONFIG.contact.emailHref}>{SITE_CONFIG.contact.email}</a>.
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-doc {
+    padding: clamp(1.75rem, 4vw, 3rem);
+  }
+
+  .legal-doc h1 {
+    font-size: var(--text-3xl);
+    margin-top: 0.45rem;
+    margin-bottom: 1rem;
+  }
+
+  .legal-doc .lead {
+    font-size: 1.08rem;
+    color: var(--text-primary);
+    margin-bottom: 2rem;
+  }
+
+  .legal-doc h2 {
+    font-size: 1.22rem;
+    color: var(--accent-sky);
+    margin-top: 1.85rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .legal-doc p {
+    line-height: 1.72;
+  }
+
+  .legal-doc a {
+    color: var(--accent-cobalt);
+    font-weight: 600;
+    text-decoration: underline;
+  }
+</style>

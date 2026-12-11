@@ -1,0 +1,25 @@
+{
+  "name": "softplusgt-web",
+  "type": "module",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Rediseño integral de SoftPlus GT (Software Plus Guatemala) — Ingeniería de software, nube, ciberseguridad y equipamiento empresarial.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.3.0",
+    "@fontsource-variable/inter": "^5.2.5",
+    "@fontsource-variable/jetbrains-mono": "^5.2.5",
+    "@fontsource-variable/sora": "^5.2.5",
+    "astro": "^5.5.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "lighthouse": "^13.7.0",
+    "typescript": "^5.8.2"
+  }
+}

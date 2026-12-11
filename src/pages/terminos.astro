@@ -1,0 +1,85 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/ui/Breadcrumb.astro';
+import { SITE_CONFIG } from '@/data/site';
+---
+
+<BaseLayout
+  title="Términos de Uso | SoftPlus GT"
+  description="Términos y condiciones de uso del sitio web informativo de Software Plus (SoftPlus GT) en la República de Guatemala."
+  canonicalPath="/terminos"
+>
+  <section class="section page-intro">
+    <div class="container-narrow">
+      <Breadcrumb items={[{ label: 'Términos' }]} />
+
+      <article class="legal-doc surface-card" data-reveal>
+        <span class="mono-tag">ÚLTIMA ACTUALIZACIÓN: AGOSTO DE 2026</span>
+        <h1>Términos de Uso</h1>
+        <p class="lead">
+          El acceso y navegación en <strong>softplusgt.com</strong> están sujetos a los presentes términos informativos establecidos por <strong>{SITE_CONFIG.legalName}</strong> ({SITE_CONFIG.brandName}).
+        </p>
+
+        <h2>1. Carácter informativo no vinculante</h2>
+        <p>
+           Los contenidos, métricas de referencia, tiempos típicos y descripciones de servicios publicados en este sitio tienen carácter estrictamente informativo. El alcance definitivo, cronograma, niveles de servicio (SLA), garantías y precio de cualquier proyecto se establecen únicamente mediante una <strong>propuesta formal o contrato firmado</strong> entre las partes.
+        </p>
+
+        <h2>2. Propiedad intelectual</h2>
+        <p>
+          La marca <strong>Software Plus / SoftPlus GT</strong>, su logotipo, diseño visual, textos y el personaje <strong>Nimbo+</strong> son propiedad intelectual de Software Plus. Por otro lado, en nuestros proyectos de desarrollo de software personalizado, la titularidad del código fuente entregado corresponde al cliente por defecto una vez cumplidas las condiciones acordadas en su propuesta.
+        </p>
+
+        <h2>3. Uso permitido del sitio</h2>
+        <p>
+          El usuario se compromete a utilizar el sitio y sus formularios de manera lícita, absteniéndose de enviar correo no deseado, automatizar ataques o intentar vulnerar los servicios o APIs asociadas.
+        </p>
+
+        <h2>4. Legislación aplicable y jurisdicción</h2>
+        <p>
+          Estos términos se rigen por las leyes de la <strong>República de Guatemala</strong>. Cualquier controversia derivada del uso de este sitio se someterá a los tribunales competentes de la <strong>Ciudad de Guatemala</strong>.
+        </p>
+
+        <h2>5. Contacto</h2>
+        <p>
+          Para cualquier consulta legal o comercial puedes escribirnos a <a href={SITE_CONFIG.contact.emailHref}>{SITE_CONFIG.contact.email}</a>.
+        </p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-doc {
+    padding: clamp(1.75rem, 4vw, 3rem);
+  }
+
+  .legal-doc h1 {
+    font-size: var(--text-3xl);
+    margin-top: 0.45rem;
+    margin-bottom: 1rem;
+  }
+
+  .legal-doc .lead {
+    font-size: 1.08rem;
+    color: var(--text-primary);
+    margin-bottom: 2rem;
+  }
+
+  .legal-doc h2 {
+    font-size: 1.22rem;
+    color: var(--accent-sky);
+    margin-top: 1.85rem;
+    margin-bottom: 0.55rem;
+  }
+
+  .legal-doc p {
+    line-height: 1.72;
+  }
+
+  .legal-doc a {
+    color: var(--accent-cobalt);
+    font-weight: 600;
+    text-decoration: underline;
+  }
+</style>

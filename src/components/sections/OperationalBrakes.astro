@@ -1,0 +1,136 @@
+---
+import ServiceIcon from '@/components/ui/ServiceIcon.astro';
+import { OPERATIONAL_BRAKES } from '@/data/site';
+---
+
+<section class="section section-muted" id="frenos" aria-labelledby="frenos-heading">
+  <div class="container">
+    <div class="section-header section-header--center" data-reveal>
+      <div class="eyebrow">
+        <span>ANTES DE DESPEGAR · DIAGNÓSTICO OPERATIVO</span>
+      </div>
+      <h2 id="frenos-heading" class="section-title">
+        ¿Qué te está <span class="text-gradient">frenando hoy?</span>
+      </h2>
+      <p class="section-lead">
+        Transformamos los tres cuellos de botella más comunes en ventajas competitivas reales y duraderas.
+      </p>
+    </div>
+
+    <div class="brakes-grid">
+      {OPERATIONAL_BRAKES.map((item, idx) => (
+        <article class="brake-card surface-card" data-reveal style={`--reveal-delay: ${idx * 80}ms`}>
+          <div class="brake-top">
+            <span class="brake-code">DESAFÍO {item.code}</span>
+            <h3 class="brake-problem">{item.problemTitle}</h3>
+            <p class="brake-detail">{item.problemDetail}</p>
+          </div>
+
+          <div class="brake-antidote">
+            <div class="antidote-badge">
+              <ServiceIcon name="check" size={14} />
+              <span>Solución SoftPlus GT</span>
+            </div>
+            <h4 class="antidote-title">{item.antidoteTitle}</h4>
+            <p class="antidote-desc">{item.antidoteDetail}</p>
+            <a href={`/servicios/${item.relatedServiceSlug}`} class="antidote-link">
+              Ver {item.relatedServiceLabel}
+              <ServiceIcon name="arrow-right" size={15} />
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .brakes-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 960px) {
+    .brakes-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .brake-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    background: #FFFFFF;
+  }
+
+  .brake-code {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.71rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #BE123C;
+    padding: 0.22rem 0.62rem;
+    border-radius: 99px;
+    background: #FFF1F2;
+    border: 1px solid #FECDD3;
+    margin-bottom: 0.75rem;
+  }
+
+  .brake-problem {
+    font-size: 1.16rem;
+    color: var(--sp-navy);
+    margin-bottom: 0.45rem;
+  }
+
+  .brake-detail {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .brake-antidote {
+    padding: 1.1rem;
+    border-radius: 12px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+  }
+
+  .antidote-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--accent-emerald);
+    margin-bottom: 0.4rem;
+  }
+
+  .antidote-title {
+    font-size: 0.96rem;
+    margin-bottom: 0.35rem;
+    color: var(--sp-navy);
+  }
+
+  .antidote-desc {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.75rem;
+    line-height: 1.52;
+  }
+
+  .antidote-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--accent-cobalt);
+  }
+</style>

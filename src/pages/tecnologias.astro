@@ -1,0 +1,351 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/ui/Breadcrumb.astro';
+import ServiceIcon from '@/components/ui/ServiceIcon.astro';
+import CtaOrbitBanner from '@/components/sections/CtaOrbitBanner.astro';
+import { TECH_CATEGORIES, TECHNOLOGIES, TECH_PARTNERS } from '@/data/technologies';
+---
+
+<BaseLayout
+  title="Tecnologías e Instrumental de Vuelo | SoftPlus GT"
+  description="Dominamos más de 50 tecnologías en Plataforma Web, Bases de Datos, Nube y DevOps, y Aplicaciones Móviles. Socios en AWS, Azure, Google Cloud, Docker, Lenovo y HP."
+  canonicalPath="/tecnologias"
+>
+  <section class="section page-intro">
+    <div class="container">
+      <Breadcrumb items={[{ label: 'Tecnologías' }]} />
+
+      <div class="section-header" data-reveal>
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>Instrumental de vuelo · Stack verificado</span>
+        </div>
+        <h1 class="section-title page-title">
+          Elegimos la herramienta exacta <span class="text-gradient">para tu operación.</span>
+        </h1>
+        <p class="section-lead">
+          No forzamos un solo lenguaje para todo. Combinamos tecnologías probadas en producción para garantizar velocidad, seguridad y facilidad de mantenimiento a largo plazo.
+        </p>
+      </div>
+
+      <!-- Interactive Filter Toolbar -->
+      <div class="stack-toolbar surface-card" data-reveal>
+        <div class="filter-pills" role="group" aria-label="Filtrar tecnologías por capa">
+          <button type="button" class="filter-btn is-active" data-tech-filter="all">
+            Todas ({TECHNOLOGIES.length})
+          </button>
+          {TECH_CATEGORIES.map((cat) => (
+            <button type="button" class="filter-btn" data-tech-filter={cat.code}>
+              {cat.code} · {cat.title}
+            </button>
+          ))}
+        </div>
+
+        <div class="stack-search">
+          <ServiceIcon name="search" size={16} />
+          <input
+            type="search"
+            id="tech-filter-input"
+            placeholder="Filtrar tecnología (ej. PostgreSQL, AWS, React)…"
+            aria-label="Filtrar tecnología por nombre o función"
+          />
+        </div>
+      </div>
+
+      <!-- 4 Technology Layers -->
+      <div class="layers-stack">
+        {TECH_CATEGORIES.map((cat) => {
+          const catTechs = TECHNOLOGIES.filter((t) => t.categoryCode === cat.code);
+          return (
+            <section
+              id={`cat-${cat.code}`}
+              class="layer-block"
+              data-tech-section={cat.code}
+              aria-labelledby={`heading-cat-${cat.code}`}
+            >
+              <div class="layer-info" data-reveal>
+                <span class="mono-tag">CAPA {cat.code}</span>
+                <h2 id={`heading-cat-${cat.code}`}>{cat.title}</h2>
+                <p>{cat.description}</p>
+              </div>
+
+              <div class="tech-cards-grid">
+                {catTechs.map((tech) => (
+                  <article
+                    class="surface-card tech-card"
+                    data-tech-card
+                    data-cat={cat.code}
+                    data-query={`${tech.name} ${tech.role} ${cat.title}`.toLowerCase()}
+                  >
+                    <div class="tech-card-head">
+                      <h3>{tech.name}</h3>
+                      {tech.highlight && <span class="core-badge">Core</span>}
+                    </div>
+                    <p>{tech.role}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+          );
+        })}
+      </div>
+
+      <p class="tech-empty surface-card" id="tech-empty" hidden>
+        Ninguna tecnología coincide con ese filtro. ¿Tienes un stack legado o específico? <a href="/contacto">Consúltanos aquí →</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Strategic Partners & Brands -->
+  <section class="section section-divider" aria-labelledby="partners-heading">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>Ecosistema empresarial</span>
+        </div>
+        <h2 id="partners-heading" class="section-title">
+          Plataformas y marcas <span class="text-gradient">con las que operamos.</span>
+        </h2>
+      </div>
+
+      <div class="partners-grid">
+        {TECH_PARTNERS.map((partner, idx) => (
+          <article class="surface-card partner-card" data-reveal style={`--reveal-delay: ${idx * 70}ms`}>
+            <span class="mono-tag">{partner.domain}</span>
+            <h3>{partner.name}</h3>
+            <p>{partner.detail}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaOrbitBanner
+    eyebrow="Arquitectura sin ataduras"
+    title="¿Tienes sistemas en PHP, .NET, SQL Server o hojas de cálculo?"
+    lead="Integramos y modernizamos lo que ya tienes funcionando sin obligarte a desechar años de operación."
+    primaryLabel="Consultar arquitectura"
+    primaryHref="/contacto?servicio=software-a-medida"
+  />
+
+  <script>
+    document.addEventListener('astro:page-load', () => {
+      const filterBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-tech-filter]'));
+      const searchInput = document.getElementById('tech-filter-input') as HTMLInputElement | null;
+      const sections = Array.from(document.querySelectorAll<HTMLElement>('[data-tech-section]'));
+      const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-tech-card]'));
+      const emptyMsg = document.getElementById('tech-empty');
+
+      if (filterBtns.length === 0) return;
+
+      let activeCat = 'all';
+
+      const applyFilters = () => {
+        const q = (searchInput?.value || '').trim().toLowerCase();
+        let totalVisible = 0;
+
+        sections.forEach((sec) => {
+          const code = sec.dataset.techSection || '';
+          const catMatch = activeCat === 'all' || activeCat === code;
+          let sectionVisibleCards = 0;
+
+          cards
+            .filter((c) => c.dataset.cat === code)
+            .forEach((card) => {
+              const textMatch = !q || (card.dataset.query || '').includes(q);
+              const show = catMatch && textMatch;
+              card.hidden = !show;
+              if (show) {
+                sectionVisibleCards++;
+                totalVisible++;
+              }
+            });
+
+          sec.hidden = sectionVisibleCards === 0;
+        });
+
+        if (emptyMsg) {
+          emptyMsg.hidden = totalVisible > 0;
+        }
+      };
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.techFilter || 'all';
+          filterBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+          applyFilters();
+        });
+      });
+
+      searchInput?.addEventListener('input', applyFilters);
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  .stack-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    margin-bottom: 2.75rem;
+  }
+
+  .filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .filter-btn {
+    min-height: 38px;
+    padding: 0.4rem 0.85rem;
+    border-radius: var(--radius-pill);
+    background: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 0.83rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--duration-fast) ease;
+  }
+
+  .filter-btn:hover {
+    color: var(--sp-navy);
+    border-color: #93C5FD;
+  }
+
+  .filter-btn.is-active {
+    background: var(--accent-cobalt);
+    border-color: var(--accent-cobalt);
+    color: #FFFFFF;
+  }
+
+  .stack-search {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: var(--radius-pill);
+    background: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+    color: var(--accent-cobalt);
+    min-width: min(290px, 100%);
+    flex: 1;
+    max-width: 360px;
+  }
+
+  .stack-search input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    outline: none;
+  }
+
+  .layers-stack {
+    display: grid;
+    gap: 3rem;
+  }
+
+  .layer-block {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 980px) {
+    .layer-block {
+      grid-template-columns: 290px 1fr;
+      align-items: start;
+    }
+  }
+
+  .layer-info h2 {
+    font-size: 1.55rem;
+    margin-top: 0.35rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .layer-info p {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .tech-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+    gap: 0.95rem;
+  }
+
+  .tech-card {
+    padding: 1.2rem 1.3rem;
+  }
+
+  .tech-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .tech-card h3 {
+    font-size: 1.05rem;
+    margin: 0;
+  }
+
+  .core-badge {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 0.1rem 0.48rem;
+    border-radius: 99px;
+    background: var(--bg-ice);
+    color: var(--accent-cobalt);
+    border: 1px solid #BFDBFE;
+  }
+
+  .tech-card p {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .tech-empty {
+    text-align: center;
+    padding: 2rem;
+    margin-top: 1.5rem;
+  }
+
+  .tech-empty a {
+    color: var(--accent-cyan);
+    font-weight: 600;
+  }
+
+  .partners-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.15rem;
+  }
+
+  .partner-card h3 {
+    font-size: 1.25rem;
+    margin-top: 0.4rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .partner-card p {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+</style>

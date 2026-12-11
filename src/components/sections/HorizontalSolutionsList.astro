@@ -1,0 +1,188 @@
+---
+import TechBrandLogos from '@/components/ui/TechBrandLogos.astro';
+import ServiceIcon from '@/components/ui/ServiceIcon.astro';
+import { EQUIPMENT_CATEGORIES, EQUIPMENT_HERO } from '@/data/equipment';
+import { getServiceBySlug } from '@/data/services';
+
+const cloud = getServiceBySlug('nube');
+const software = getServiceBySlug('software-a-medida');
+const automation = getServiceBySlug('transformacion-digital');
+const infrastructure = EQUIPMENT_CATEGORIES.find(({ slug }) => slug === 'servidores-e-infraestructura');
+
+const solutions = [
+  {
+    id: 'nube',
+    title: 'Infraestructura Cloud y DevOps',
+    subtitle: 'Arquitectura, escalabilidad y alta disponibilidad',
+    description: cloud?.summary,
+    href: '/servicios/nube',
+    icon: 'cloud',
+    tags: ['AWS', 'Azure', 'Docker', 'Linux', 'Nginx'],
+    features: ['Migración y arquitectura cloud', 'Automatización CI/CD', 'Contenedores y microservicios', 'Monitoreo y respaldos'],
+    brands: ['AWS', 'Microsoft Azure', 'Google Cloud', 'Docker', 'Linux', 'Nginx'],
+  },
+  {
+    id: 'software-a-medida',
+    title: 'Desarrollo a la Medida',
+    subtitle: 'Ingeniería de software y plataformas corporativas',
+    description: software?.summary,
+    href: '/servicios/software-a-medida',
+    icon: 'code',
+    tags: ['TypeScript', 'Node.js', 'React', 'Python', 'PostgreSQL'],
+    features: ['Software empresarial personalizado', 'Aplicaciones web y móviles', 'Integraciones API', 'Arquitectura escalable'],
+    brands: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Laravel', 'Python'],
+  },
+  {
+    id: 'transformacion-digital',
+    title: 'Automatización de Procesos',
+    subtitle: 'Integración de sistemas, datos y flujos de trabajo',
+    description: automation?.summary,
+    href: '/servicios/transformacion-digital',
+    icon: 'orbit',
+    tags: ['Automatización', 'ERP / CRM', 'Analítica', 'APIs REST'],
+    features: ['Digitalización de procesos', 'Integración de ERP y CRM', 'Tableros y reportes', 'Gestión del cambio'],
+    brands: ['Python', 'PostgreSQL', 'SQL Server', 'Node.js', 'React', 'Microsoft Azure'],
+  },
+  {
+    id: 'equipos',
+    title: 'Infraestructura Local',
+    subtitle: 'Servidores, almacenamiento y redes empresariales',
+    description: infrastructure?.description,
+    href: '/equipos#lineas-hardware-heading',
+    icon: 'hardware',
+    tags: ['RAID / NAS', 'VPN', 'VLAN', 'Wi-Fi empresarial'],
+    features: ['Servidores y almacenamiento', 'Redes LAN y enlaces VPN', 'Switches y firewalls', 'Instalación y puesta en marcha'],
+    brands: EQUIPMENT_HERO.brands,
+  },
+  {
+    id: 'energia',
+    title: 'Respaldo Eléctrico',
+    subtitle: 'Protección para servidores e infraestructura local',
+    description: 'Integramos protección eléctrica UPS como parte de la infraestructura local para proteger equipos críticos y facilitar la continuidad operativa.',
+    href: '/equipos#lineas-hardware-heading',
+    icon: 'gauge',
+    tags: ['UPS', 'Infraestructura local', 'Continuidad operativa'],
+    features: ['Protección eléctrica UPS', 'Cargas locales e híbridas', 'Configuración de infraestructura'],
+    brands: [],
+  },
+] as const;
+---
+
+<section class="reference-container solutions" id="soluciones" aria-labelledby="soluciones-heading">
+  <header class="reference-intro">
+    <span class="eyebrow">Soluciones a la medida</span>
+    <h1 id="soluciones-heading">Nuestras Soluciones Tecnológicas Especializadas</h1>
+    <p>Ingeniería de software, automatización e infraestructura en Guatemala con tecnología de vanguardia y respaldo de plataformas líderes.</p>
+  </header>
+
+  <div class="solutions-stack">
+    {solutions.map((solution, index) => (
+      <article class:list={['solution-row', !solution.brands.length && 'solution-row--without-brands']} id={`corriente-${solution.id}`}>
+        <div class="solution-icon" aria-hidden="true">
+          <ServiceIcon name={solution.icon} size={72} />
+        </div>
+        <div>
+          <h2><a href={solution.href}><span>{String(index + 1).padStart(2, '0')}.</span>{' '}{solution.title}</a></h2>
+          <p class="solution-subtitle">{solution.subtitle}</p>
+          <p>{solution.description}</p>
+          <ul class="solution-tags" aria-label="Tecnologías y capacidades">
+            {solution.tags.map((tag) => <li>{tag}</li>)}
+          </ul>
+        </div>
+        <ul class="solution-features">
+          {solution.features.map((feature) => <li>{feature}</li>)}
+        </ul>
+        {solution.brands.length > 0 && (
+          <div class="solution-brands">
+            <p>Marcas y tecnologías</p>
+            <div class="brands-grid">
+              {solution.brands.map((brand) => <TechBrandLogos brand={brand} compact />)}
+            </div>
+          </div>
+        )}
+      </article>
+    ))}
+  </div>
+
+</section>
+
+<style>
+  .solutions { padding-bottom: 2.5rem; }
+  .solutions .reference-intro { max-width: none; }
+  .solutions .reference-intro h1 { font-size: clamp(1.7rem, 3.1vw, 2.15rem); }
+  .solutions-stack { display: grid; gap: 0.9rem; }
+
+  .solution-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem 1.15rem;
+    align-items: center;
+    padding: clamp(1rem, 1.7vw, 1.4rem);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    background: var(--bg-white);
+    box-shadow: var(--shadow-xs);
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .solution-icon { color: var(--accent-sky); }
+  .solution-icon :global(svg) { max-width: 100%; }
+  .solution-row h2 { font-size: 1.04rem; margin-bottom: 0.2rem; }
+  .solution-row h2 a:hover { text-decoration: underline; }
+  .solution-row h2 span { color: var(--accent-cobalt-dark); }
+  .solution-row p { margin: 0 0 0.45rem; }
+  .solution-subtitle { font-weight: 500; }
+
+  .solution-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .solution-tags li {
+    padding: 0.12em 0.55em;
+    background: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+    border-radius: 5px;
+    font-size: 0.72rem;
+  }
+
+  .solution-features { margin: 0; padding-left: 1.15rem; }
+  .solution-features li + li { margin-top: 0.25rem; }
+  .solution-features li::marker { color: var(--accent-cobalt); }
+
+  .solution-brands {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border-subtle);
+    align-self: stretch;
+  }
+
+  .solution-brands p { font-weight: 600; color: var(--text-primary); }
+
+  .brands-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+
+  @media (min-width: 650px) {
+    .solution-row { grid-template-columns: 4rem minmax(0, 1.6fr) minmax(0, 1fr); }
+    .solution-brands { grid-column: 2 / -1; }
+    .brands-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  @media (min-width: 1024px) {
+    .solution-row { grid-template-columns: 4.5rem minmax(0, 2fr) minmax(0, 1.05fr) minmax(0, 1.3fr); }
+    .solution-row--without-brands { grid-template-columns: 4.5rem minmax(0, 2fr) minmax(0, 2.35fr); }
+    .solution-brands {
+      grid-column: auto;
+      padding: 0 0 0 1rem;
+      border-top: 0;
+      border-left: 1px solid var(--border-subtle);
+    }
+  }
+</style>

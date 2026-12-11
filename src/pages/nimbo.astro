@@ -1,0 +1,318 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/ui/Breadcrumb.astro';
+import NimboIllustration from '@/components/ui/NimboIllustration.astro';
+import ServiceIcon from '@/components/ui/ServiceIcon.astro';
+import CtaOrbitBanner from '@/components/sections/CtaOrbitBanner.astro';
+import { NIMBO_PROFILE, NIMBO_ANATOMY, NIMBO_STATES } from '@/data/nimbo';
+---
+
+<BaseLayout
+  title="Nimbo+ — Nuestro Quetzal Copiloto de la Nube | SoftPlus GT"
+  description="Conoce la historia, anatomía y los 6 estados operativos de Nimbo+, el quetzal de la nube que guía los proyectos tecnológicos de SoftPlus GT."
+  canonicalPath="/nimbo"
+>
+  <section class="section page-intro">
+    <div class="container">
+      <Breadcrumb items={[{ label: 'Nimbo+' }]} />
+
+      <div class="nimbo-hero">
+        <div data-reveal>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>{NIMBO_PROFILE.species}</span>
+          </div>
+          <h1 class="section-title page-title">
+            Hola, soy <span class="text-gradient">Nimbo+.</span>
+          </h1>
+          <p class="section-lead" style="margin-bottom: 1rem;">{NIMBO_PROFILE.intro}</p>
+          <p class="nimbo-philosophy">{NIMBO_PROFILE.philosophy}</p>
+
+          <div class="nimbo-hero-actions">
+            <a href="#estados-nimbo" class="btn btn-primary">
+              Explorar mis 6 estados
+              <ServiceIcon name="arrow-right" size={17} />
+            </a>
+            <a href="/servicios/auditoria-ti" class="btn btn-secondary">
+              Ver auditoría y ciberseguridad
+            </a>
+          </div>
+        </div>
+
+        <div class="nimbo-stage" data-reveal="scale">
+          <NimboIllustration pose="vuela" size={260} />
+          <span class="mono-tag">{NIMBO_PROFILE.origin}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Anatomy of Nimbo+ -->
+  <section class="section section-white" aria-labelledby="anatomia-heading">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>Diseño con propósito</span>
+        </div>
+        <h2 id="anatomia-heading" class="section-title">
+          Anatomía de un <span class="text-gradient">quetzal en la nube.</span>
+        </h2>
+      </div>
+
+      <div class="anatomy-grid">
+        {NIMBO_ANATOMY.map((item, idx) => (
+          <article class="surface-card anatomy-card" data-reveal style={`--reveal-delay: ${idx * 75}ms`}>
+            <span class="mono-tag">COMPONENTE {item.code}</span>
+            <h3>{item.part}</h3>
+            <p>{item.meaning}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive 6 Poses / States Showcase -->
+  <section class="section section-divider" id="estados-nimbo" aria-labelledby="estados-heading">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>6 estados operativos · Interactivo</span>
+        </div>
+        <h2 id="estados-heading" class="section-title">
+          Cómo te acompaño en <span class="text-gradient">cada fase del vuelo.</span>
+        </h2>
+        <p class="section-lead">
+          Selecciona cualquiera de los 6 estados de Nimbo+ para inspeccionar su función durante un proyecto real.
+        </p>
+      </div>
+
+      <div class="states-simulator" data-reveal>
+        <div class="states-buttons" role="tablist" aria-label="Estados de Nimbo+">
+          {NIMBO_STATES.map((st, idx) => (
+            <button
+              type="button"
+              role="tab"
+              class:list={['state-btn', idx === 0 && 'is-active']}
+              id={`nimbo-tab-${idx}`}
+              aria-controls={`nimbo-panel-${idx}`}
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              tabindex={idx === 0 ? 0 : -1}
+              data-nimbo-state-btn={idx}
+            >
+              <strong>{st.name}</strong>
+              <small>{st.badge}</small>
+            </button>
+          ))}
+        </div>
+
+        <div class="states-display">
+          {NIMBO_STATES.map((st, idx) => (
+            <article
+              role="tabpanel"
+              id={`nimbo-panel-${idx}`}
+              aria-labelledby={`nimbo-tab-${idx}`}
+              tabindex="0"
+              class="state-panel surface-card"
+              data-nimbo-state-panel={idx}
+              hidden={idx !== 0}
+            >
+              <div class="state-art-col">
+                <NimboIllustration pose={st.pose} size={235} />
+              </div>
+              <div class="state-copy-col">
+                <span class="mono-tag">{st.badge} · {st.context}</span>
+                <h3>{st.name}</h3>
+                <p class="state-desc">{st.description}</p>
+                <blockquote class="state-quote">“{st.quote}”</blockquote>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener('astro:page-load', () => {
+        const btns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-nimbo-state-btn]'));
+        const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-nimbo-state-panel]'));
+        if (btns.length === 0) return;
+
+        function selectState(index: number) {
+          btns.forEach((button, i) => {
+            const selected = i === index;
+            button.classList.toggle('is-active', selected);
+            button.setAttribute('aria-selected', String(selected));
+            button.tabIndex = selected ? 0 : -1;
+            panels[i].hidden = !selected;
+          });
+        }
+
+        btns.forEach((button, index) => {
+          button.onclick = () => selectState(index);
+          button.onkeydown = (event) => {
+            const targets: Record<string, number> = {
+              ArrowLeft: (index + btns.length - 1) % btns.length,
+              ArrowRight: (index + 1) % btns.length,
+              Home: 0,
+              End: btns.length - 1,
+            };
+            const target = targets[event.key];
+            if (typeof target !== 'number') return;
+            event.preventDefault();
+            selectState(target);
+            btns[target].focus();
+          };
+        });
+      });
+    </script>
+  </section>
+
+  <CtaOrbitBanner
+    eyebrow="Nimbo+ listo en cabina"
+    title="Pongamos tu idea en órbita."
+    lead="Cuéntanos qué quieres construir o mejorar y nuestro equipo técnico te responderá en menos de 24 horas."
+  />
+</BaseLayout>
+
+<style>
+  .nimbo-hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    align-items: center;
+  }
+
+  @media (min-width: 960px) {
+    .nimbo-hero {
+      grid-template-columns: 1.15fr 0.85fr;
+    }
+  }
+
+  .nimbo-philosophy {
+    font-size: 0.98rem;
+    color: var(--text-muted);
+    margin-bottom: 1.75rem;
+    max-width: 60ch;
+  }
+
+  .nimbo-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .anatomy-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+    gap: 1.15rem;
+  }
+
+  .anatomy-card h3 {
+    font-size: 1.15rem;
+    margin-top: 0.45rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .anatomy-card p {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+
+  .states-simulator {
+    display: grid;
+    gap: 1.35rem;
+  }
+
+  .states-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+    gap: 0.65rem;
+  }
+
+  .state-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    background: var(--bg-white);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    cursor: pointer;
+    text-align: left;
+    box-shadow: var(--shadow-xs);
+    transition: all var(--duration-fast) ease;
+  }
+
+  .state-btn:hover {
+    border-color: #93C5FD;
+    color: var(--sp-navy);
+  }
+
+  .state-btn.is-active {
+    background: var(--bg-ice);
+    border-color: var(--accent-cobalt);
+    color: var(--accent-cobalt);
+  }
+
+  .state-btn strong {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+  }
+
+  .state-btn small {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--accent-sky);
+  }
+
+  .state-panel {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: center;
+    padding: clamp(1.6rem, 3.5vw, 2.6rem);
+    border-color: var(--border-medium);
+  }
+
+  .state-panel[hidden] {
+    display: none;
+  }
+
+  @media (min-width: 820px) {
+    .state-panel {
+      grid-template-columns: 260px 1fr;
+    }
+  }
+
+  .state-art-col {
+    display: flex;
+    justify-content: center;
+  }
+
+  .state-copy-col h3 {
+    font-size: var(--text-2xl);
+    margin-top: 0.4rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .state-desc {
+    font-size: 1rem;
+    max-width: 58ch;
+    margin-bottom: 1.15rem;
+  }
+
+  .state-quote {
+    margin: 0;
+    padding: 0.95rem 1.2rem;
+    border-left: 3px solid var(--accent-cobalt);
+    background: var(--bg-page);
+    border-radius: 0 10px 10px 0;
+    font-family: var(--font-display);
+    font-size: 0.96rem;
+    color: var(--sp-navy);
+  }
+</style>

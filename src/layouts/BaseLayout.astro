@@ -1,0 +1,133 @@
+---
+import '@fontsource-variable/sora';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import '@/styles/global.css';
+import '@/styles/animations.css';
+
+import { ClientRouter } from 'astro:transitions';
+import Header from '@/components/layout/Header.astro';
+import ReferenceHeader from '@/components/layout/ReferenceHeader.astro';
+import Footer from '@/components/layout/Footer.astro';
+import CommandModal from '@/components/layout/CommandModal.astro';
+import NimboDock from '@/components/layout/NimboDock.astro';
+import { SITE_CONFIG } from '@/data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonicalPath?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  referenceLayout?: 'home' | 'internal';
+}
+
+const {
+  title,
+  description = SITE_CONFIG.description,
+  canonicalPath,
+  ogType = 'website',
+  noindex = false,
+  referenceLayout,
+} = Astro.props;
+
+const fullTitle = title.includes('SoftPlus') ? title : `${title} | SoftPlus GT`;
+const canonicalUrl = new URL(canonicalPath ?? Astro.url.pathname, SITE_CONFIG.siteUrl).toString();
+const ogImageUrl = new URL('/og-softplus.svg', SITE_CONFIG.siteUrl).toString();
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: SITE_CONFIG.legalName,
+  alternateName: [SITE_CONFIG.brandName, ...SITE_CONFIG.alternateNames],
+  url: SITE_CONFIG.siteUrl,
+  logo: new URL('/favicon.svg', SITE_CONFIG.siteUrl).toString(),
+  image: ogImageUrl,
+  description: SITE_CONFIG.description,
+  foundingDate: String(SITE_CONFIG.foundedYear),
+  priceRange: SITE_CONFIG.priceRange,
+  currenciesAccepted: SITE_CONFIG.currenciesAccepted,
+  telephone: SITE_CONFIG.contact.phoneDisplay,
+  email: SITE_CONFIG.contact.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Zona 10',
+    addressLocality: 'Ciudad de Guatemala',
+    addressCountry: 'GT',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: SITE_CONFIG.contact.coordinates.latitude,
+    longitude: SITE_CONFIG.contact.coordinates.longitude,
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '08:00',
+      closes: '17:00',
+    },
+  ],
+  areaServed: [
+    { '@type': 'Country', name: 'Guatemala' },
+    { '@type': 'Place', name: 'Centroamérica' },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="es-GT">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#F8FAFC" />
+    <meta name="generator" content={Astro.generator} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <!-- Open Graph -->
+    <meta property="og:locale" content="es_GT" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE_CONFIG.brandName} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
+
+    <ClientRouter />
+  </head>
+  <body class:list={[referenceLayout === 'home' && 'reference-home']}>
+    <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+    <div class="flight-progress" id="flight-progress" aria-hidden="true"></div>
+
+    {referenceLayout ? <ReferenceHeader floating={referenceLayout === 'home'} /> : <Header />}
+
+    <main id="contenido-principal">
+      <slot />
+    </main>
+
+    <Footer />
+    {!referenceLayout && <><CommandModal /><NimboDock /></>}
+
+    <script>
+      import { initGlobalUI, bindGlobalShortcuts } from '@/scripts/ui-controller';
+
+      bindGlobalShortcuts();
+      document.addEventListener('astro:page-load', () => {
+        initGlobalUI();
+      });
+    </script>
+  </body>
+</html>

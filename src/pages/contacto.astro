@@ -1,0 +1,607 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ServiceIcon from '@/components/ui/ServiceIcon.astro';
+import { SITE_CONFIG } from '@/data/site';
+import { SERVICE_OPTIONS } from '@/services/contactService';
+
+const configuredApiEndpoint = import.meta.env.PUBLIC_CONTACT_API_URL || '';
+---
+
+<BaseLayout
+  title="Contacto y Cotización de Proyecto | SoftPlus GT"
+  description="Contáctanos en Ciudad de Guatemala, Zona 10 (+502 3011 5830 · ventas@softplusgt.com). Respondemos en menos de 24 horas con una propuesta clara y sin compromiso."
+  canonicalPath="/contacto"
+  referenceLayout="internal"
+>
+  <div class="reference-page">
+    <header class="reference-container reference-intro">
+      <span class="eyebrow">Contacto</span>
+      <h1>Hablemos de tu proyecto</h1>
+      <p>Cuéntanos qué necesitas. Nuestro equipo técnico te responderá en menos de 24 horas con una propuesta sin compromiso.</p>
+    </header>
+  </div>
+
+  <section class="section section-white contact-content" aria-labelledby="contact-form-heading">
+    <div class="reference-container">
+      <!-- Direct Channels Strip -->
+      <div class="channels-grid" id="soporte">
+        <a href={SITE_CONFIG.contact.phoneHref} class="surface-card channel-card" data-reveal>
+          <span class="channel-icon"><ServiceIcon name="phone" size={21} /></span>
+          <div>
+            <span class="mono-tag">TELÉFONO DIRECTO</span>
+            <strong>{SITE_CONFIG.contact.phoneDisplay}</strong>
+            <small>{SITE_CONFIG.contact.schedule}</small>
+          </div>
+        </a>
+
+        <a href={SITE_CONFIG.contact.emailHref} class="surface-card channel-card" data-reveal style="--reveal-delay: 75ms">
+          <span class="channel-icon"><ServiceIcon name="mail" size={21} /></span>
+          <div>
+            <span class="mono-tag">CORREO ELECTRÓNICO</span>
+            <strong>{SITE_CONFIG.contact.email}</strong>
+            <small>Respuesta en menos de 24 horas</small>
+          </div>
+        </a>
+
+        <a
+          href={SITE_CONFIG.contact.whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="surface-card channel-card channel-card--wa"
+          data-reveal
+          style="--reveal-delay: 150ms"
+        >
+          <span class="channel-icon channel-icon--wa"><ServiceIcon name="whatsapp" size={21} /></span>
+          <div>
+            <span class="mono-tag">ATENCIÓN INMEDIATA</span>
+            <strong>WhatsApp directo</strong>
+            <small>Conversación ágil en horario de oficina</small>
+          </div>
+        </a>
+      </div>
+
+      <!-- Main Workspace: Form + Location & Workflow -->
+      <div class="contact-workspace">
+        <!-- Smart Accessible Quote Form -->
+        <form
+          id="formulario"
+          class="quote-form surface-card"
+          novalidate
+          data-api-endpoint={configuredApiEndpoint}
+          data-reveal
+        >
+          <div class="form-head">
+            <h2 id="contact-form-heading">Cuéntanos sobre tu proyecto</h2>
+            <p>Los campos marcados con <span class="req">*</span> son obligatorios.</p>
+          </div>
+
+          <!-- Anti-spam Honeypot -->
+          <div class="hp-trap" aria-hidden="true">
+            <label for="website-hp">No llenar este campo</label>
+            <input type="text" id="website-hp" name="websiteHoneypot" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="form-grid">
+            <div class="field-group" id="group-nombre">
+              <label for="nombre">Nombre completo <span class="req">*</span></label>
+              <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                required
+                autocomplete="name"
+                placeholder="Tu nombre"
+                aria-describedby="err-nombre"
+              />
+              <small class="field-error" id="err-nombre" role="alert" hidden></small>
+            </div>
+
+            <div class="field-group" id="group-empresa">
+              <label for="empresa">Empresa <span class="opt">(opcional)</span></label>
+              <input
+                type="text"
+                id="empresa"
+                name="empresa"
+                autocomplete="organization"
+                placeholder="Nombre de tu empresa"
+              />
+            </div>
+
+            <div class="field-group" id="group-email">
+              <label for="email">Correo electrónico <span class="req">*</span></label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                autocomplete="email"
+                placeholder="tu@empresa.com"
+                aria-describedby="err-email"
+              />
+              <small class="field-error" id="err-email" role="alert" hidden></small>
+            </div>
+
+            <div class="field-group" id="group-telefono">
+              <label for="telefono">Teléfono / WhatsApp <span class="opt">(opcional)</span></label>
+              <input
+                type="tel"
+                id="telefono"
+                name="telefono"
+                autocomplete="tel"
+                placeholder="+502 0000 0000"
+                aria-describedby="err-telefono"
+              />
+              <small class="field-error" id="err-telefono" role="alert" hidden></small>
+            </div>
+
+            <div class="field-group field-group--full" id="group-servicio">
+              <label for="servicio">Corriente o servicio de interés</label>
+              <select id="servicio" name="servicio">
+                {SERVICE_OPTIONS.map((opt) => (
+                  <option value={opt.value} data-slug={opt.slug}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div class="field-group field-group--full" id="group-mensaje">
+              <label for="mensaje">Cuéntanos tu proyecto <span class="req">*</span></label>
+              <textarea
+                id="mensaje"
+                name="mensaje"
+                rows="5"
+                required
+                placeholder="¿Qué necesitas resolver? ¿Qué tienes hoy funcionando?"
+                aria-describedby="err-mensaje"
+              ></textarea>
+              <small class="field-error" id="err-mensaje" role="alert" hidden></small>
+            </div>
+
+            <div class="field-group field-group--full" id="group-consentimiento">
+              <label class="checkbox-label" for="consentimiento">
+                <input
+                  type="checkbox"
+                  id="consentimiento"
+                  name="consentimiento"
+                  required
+                  aria-describedby="err-consentimiento"
+                />
+                <span>
+                  Acepto ser contactado por el equipo de SoftPlus GT para discutir mi proyecto conforme a la <a href="/privacidad">Política de Privacidad</a>. <span class="req">*</span>
+                </span>
+              </label>
+              <small class="field-error" id="err-consentimiento" role="alert" hidden></small>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary submit-btn" id="submit-btn">
+              <span>Enviar mensaje</span>
+              <ServiceIcon name="arrow-right" size={18} />
+            </button>
+          </div>
+
+          <div class="form-status" id="form-status" role="status" aria-live="polite" hidden>
+            <p class="status-msg" id="status-msg"></p>
+            <div class="handoff-actions" id="handoff-actions" hidden>
+              <a id="handoff-wa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+                <ServiceIcon name="whatsapp" size={17} />
+                Enviar resumen por WhatsApp
+              </a>
+              <a id="handoff-mail" href="#" class="btn btn-secondary">
+                <ServiceIcon name="mail" size={17} />
+                Enviar a ventas@softplusgt.com
+              </a>
+            </div>
+          </div>
+        </form>
+
+        <aside class="contact-sidebar">
+          <div class="surface-card sidebar-box" data-reveal>
+            <span class="mono-tag">UBICACIÓN Y HORARIO</span>
+            <h3>{SITE_CONFIG.contact.addressShort}</h3>
+            <p>{SITE_CONFIG.contact.region}</p>
+            <p class="schedule-line">
+              <strong>Horario:</strong> {SITE_CONFIG.contact.schedule}
+            </p>
+            <p class="schedule-note">{SITE_CONFIG.contact.scheduleNote}</p>
+            <a
+              href={SITE_CONFIG.contact.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-secondary"
+              style="width: 100%; margin-top: 0.75rem;"
+            >
+              <ServiceIcon name="map-pin" size={16} />
+              Abrir Zona 10 en Google Maps
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { submitContactRequest, validateContactPayload, type ContactPayload } from '@/services/contactService';
+
+    document.addEventListener('astro:page-load', () => {
+      const form = document.getElementById('formulario') as HTMLFormElement | null;
+      if (!form) return;
+
+      const selectEl = document.getElementById('servicio') as HTMLSelectElement | null;
+      const params = new URLSearchParams(window.location.search);
+      const preselectedSlug = params.get('servicio');
+
+      if (selectEl && preselectedSlug) {
+        const matchOption = Array.from(selectEl.options).find(
+          (opt) => opt.dataset.slug === preselectedSlug
+        );
+        if (matchOption) {
+          selectEl.value = matchOption.value;
+        }
+      }
+
+      const fieldIds = ['nombre', 'email', 'telefono', 'mensaje', 'consentimiento'] as const;
+
+      const setFieldError = (field: string, msg?: string) => {
+        const input = document.getElementById(field);
+        const errEl = document.getElementById(`err-${field}`);
+        if (input) {
+          if (msg) {
+            input.setAttribute('aria-invalid', 'true');
+          } else {
+            input.removeAttribute('aria-invalid');
+          }
+        }
+        if (errEl) {
+          errEl.textContent = msg || '';
+          errEl.hidden = !msg;
+        }
+      };
+
+      const readPayload = (): ContactPayload => {
+        const fd = new FormData(form);
+        return {
+          nombre: String(fd.get('nombre') || ''),
+          empresa: String(fd.get('empresa') || ''),
+          telefono: String(fd.get('telefono') || ''),
+          email: String(fd.get('email') || ''),
+          servicio: String(fd.get('servicio') || 'Aún no lo tengo claro'),
+          mensaje: String(fd.get('mensaje') || ''),
+          consentimiento: (document.getElementById('consentimiento') as HTMLInputElement)?.checked ?? false,
+          websiteHoneypot: String(fd.get('websiteHoneypot') || ''),
+        };
+      };
+
+      // Clear error live on user input
+      fieldIds.forEach((id) => {
+        const el = document.getElementById(id);
+        el?.addEventListener('input', () => setFieldError(id, undefined));
+        el?.addEventListener('change', () => setFieldError(id, undefined));
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const payload = readPayload();
+        const errors = validateContactPayload(payload);
+
+        fieldIds.forEach((id) => setFieldError(id, errors[id]));
+
+        if (Object.keys(errors).length > 0) {
+          const firstErrorKey = fieldIds.find((id) => Boolean(errors[id]));
+          if (firstErrorKey) {
+            const targetInput = document.getElementById(firstErrorKey);
+            targetInput?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            targetInput?.focus({ preventScroll: true });
+          }
+          return;
+        }
+
+        const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement | null;
+        if (submitBtn) submitBtn.disabled = true;
+
+        const apiEndpoint = form.dataset.apiEndpoint || '';
+        const result = await submitContactRequest(payload, apiEndpoint);
+
+        if (submitBtn) submitBtn.disabled = false;
+
+        const statusBox = document.getElementById('form-status');
+        const statusMsg = document.getElementById('status-msg');
+        const handoffBox = document.getElementById('handoff-actions');
+        const waLink = document.getElementById('handoff-wa') as HTMLAnchorElement | null;
+        const mailLink = document.getElementById('handoff-mail') as HTMLAnchorElement | null;
+
+        if (statusBox && statusMsg) {
+          statusBox.hidden = false;
+          statusBox.dataset.state = result.ok ? 'ok' : 'error';
+          statusMsg.textContent = result.message;
+
+          if (handoffBox && result.whatsappHandoffUrl && result.mailtoHandoffUrl) {
+            handoffBox.hidden = false;
+            if (waLink) waLink.href = result.whatsappHandoffUrl;
+            if (mailLink) mailLink.href = result.mailtoHandoffUrl;
+          }
+          statusBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+    });
+  </script>
+</BaseLayout>
+
+<style>
+  .contact-content {
+    padding-block: clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .channels-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  @media (min-width: 860px) {
+    .channels-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .channel-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.35rem;
+  }
+
+  .channel-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--bg-ice);
+    border: 1px solid #BFDBFE;
+    color: var(--accent-cobalt);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .channel-icon--wa {
+    background: #ECFDF5;
+    border-color: #A7F3D0;
+    color: #059669;
+  }
+
+  .channel-card div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+  }
+
+  .channel-card strong {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--text-primary);
+  }
+
+  .channel-card small {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .contact-workspace {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    align-items: start;
+  }
+
+  @media (min-width: 1024px) {
+    .contact-workspace {
+      grid-template-columns: 1.35fr 0.78fr;
+    }
+  }
+
+  .quote-form {
+    padding: clamp(1.5rem, 3.5vw, 2.5rem);
+    border-color: var(--border-medium);
+  }
+
+  .form-head {
+    margin-bottom: 1.5rem;
+  }
+
+  .form-head h2 {
+    font-size: 1.55rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .form-head p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  .req {
+    color: var(--accent-cobalt);
+  }
+
+  .opt {
+    font-weight: 400;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+
+  .hp-trap {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  @media (min-width: 680px) {
+    .form-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+    scroll-margin-top: 120px; /* Prevents sticky header from covering validation focus! */
+  }
+
+  .field-group--full {
+    grid-column: 1 / -1;
+  }
+
+  .field-group label {
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .field-group input[type='text'],
+  .field-group input[type='email'],
+  .field-group input[type='tel'],
+  .field-group select,
+  .field-group textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.72rem 0.95rem;
+    border-radius: 10px;
+    background: var(--bg-page);
+    border: 1px solid var(--border-medium);
+    color: var(--sp-navy);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    scroll-margin-top: 120px;
+    transition: border-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease, background var(--duration-fast) ease;
+  }
+
+  .field-group textarea {
+    resize: vertical;
+    min-height: 128px;
+  }
+
+  .field-group input:focus,
+  .field-group select:focus,
+  .field-group textarea:focus {
+    outline: none;
+    background: var(--bg-white);
+    border-color: var(--accent-cobalt);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+  }
+
+  .field-group [aria-invalid='true'] {
+    border-color: var(--accent-rose);
+    box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.12);
+  }
+
+  .field-error {
+    font-size: 0.8rem;
+    color: #BE123C;
+    font-weight: 600;
+  }
+
+  .checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    font-family: var(--font-sans) !important;
+    font-weight: 400 !important;
+    font-size: 0.88rem !important;
+    color: var(--text-secondary) !important;
+    cursor: pointer;
+  }
+
+  .checkbox-label input[type='checkbox'] {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: var(--accent-cobalt);
+    flex-shrink: 0;
+  }
+
+  .checkbox-label a {
+    color: var(--accent-cobalt);
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  .form-actions {
+    margin-top: 1.5rem;
+  }
+
+  .submit-btn {
+    width: 100%;
+    min-height: 50px;
+  }
+
+  @media (min-width: 540px) {
+    .submit-btn {
+      width: auto;
+      padding-inline: 2rem;
+    }
+  }
+
+  .form-status {
+    margin-top: 1.35rem;
+    padding: 1.15rem 1.25rem;
+    border-radius: 12px;
+    background: #ECFDF5;
+    border: 1px solid #A7F3D0;
+  }
+
+  .form-status[data-state='error'] {
+    background: #FFF1F2;
+    border-color: #FECDD3;
+  }
+
+  .status-msg {
+    margin: 0;
+    color: var(--text-primary);
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  .handoff-actions {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .contact-sidebar {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .sidebar-box h3 {
+    font-size: 1.25rem;
+    margin-top: 0.4rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .schedule-line {
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    margin-top: 0.85rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .schedule-note {
+    font-size: 0.83rem;
+    color: var(--text-muted);
+  }
+</style>

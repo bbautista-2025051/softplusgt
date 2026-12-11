@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#030712"/>
+      <stop offset="55%" stop-color="#071226"/>
+      <stop offset="100%" stop-color="#0B1F3F"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(880 280) rotate(90) scale(340 480)">
+      <stop offset="0%" stop-color="#06F0FF" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#2563EB" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#030712" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="100" y1="220" x2="640" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06F0FF"/>
+      <stop offset="50%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <g stroke="#38BDF8" stroke-opacity="0.08" stroke-width="1">
+    <line x1="0" y1="120" x2="1200" y2="120"/>
+    <line x1="0" y1="240" x2="1200" y2="240"/>
+    <line x1="0" y1="360" x2="1200" y2="360"/>
+    <line x1="0" y1="480" x2="1200" y2="480"/>
+    <line x1="240" y1="0" x2="240" y2="630"/>
+    <line x1="480" y1="0" x2="480" y2="630"/>
+    <line x1="720" y1="0" x2="720" y2="630"/>
+    <line x1="960" y1="0" x2="960" y2="630"/>
+  </g>
+  <circle cx="910" cy="315" r="190" stroke="#38BDF8" stroke-opacity="0.2" stroke-dasharray="6 8" stroke-width="2"/>
+  <circle cx="910" cy="315" r="130" stroke="#06F0FF" stroke-opacity="0.32" stroke-width="2"/>
+  <path d="M862 356H954C978.301 356 998 336.301 998 312C998 289.266 980.742 270.562 958.599 268.242C950.786 243.921 927.997 226.318 901.111 226.318C867.859 226.318 840.903 253.274 840.903 286.527C840.903 288.292 840.979 290.039 841.128 291.765C824.889 297.096 812.744 312.38 812.744 330.434C812.744 344.554 824.19 356 838.31 356H862Z" stroke="url(#accent)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M910 284V326M889 305H931" stroke="#EAFCFF" stroke-width="10" stroke-linecap="round"/>
+  <text x="96" y="150" fill="#38BDF8" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" letter-spacing="4">SOFTPLUS GT · CIUDAD DE GUATEMALA</text>
+  <text x="96" y="265" fill="#F8FAFC" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="800">Transformamos tu idea</text>
+  <text x="96" y="348" fill="url(#accent)" font-family="system-ui, -apple-system, sans-serif" font-size="68" font-weight="800">en tecnología.</text>
+  <text x="96" y="432" fill="#94A8C4" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="400">Software a medida · Infraestructura Cloud · Ciberseguridad · Equipos</text>
+  <rect x="96" y="492" width="290" height="52" rx="26" fill="#0D1F3C" stroke="#38BDF8" stroke-opacity="0.35"/>
+  <circle cx="126" cy="518" r="6" fill="#10B981"/>
+  <text x="146" y="525" fill="#E2E8F0" font-family="monospace" font-size="20" font-weight="600">softplusgt.com · +502 3011 5830</text>
+</svg>

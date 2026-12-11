@@ -1,0 +1,229 @@
+---
+import NimboIllustration from '@/components/ui/NimboIllustration.astro';
+import ServiceIcon from '@/components/ui/ServiceIcon.astro';
+import { NIMBO_ROUTE_TIPS } from '@/data/nimbo';
+
+const normalizedPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const tip = NIMBO_ROUTE_TIPS[normalizedPath] ?? NIMBO_ROUTE_TIPS['/'];
+---
+
+<aside class="nimbo-dock" aria-label="Copiloto guía Nimbo+" data-nimbo-dock>
+  <div class="nimbo-card" id="nimbo-panel" data-nimbo-panel hidden>
+    <div class="nimbo-card-top">
+      <div class="nimbo-card-title-wrap">
+        <span class="nimbo-live-dot" aria-hidden="true"></span>
+        <strong class="nimbo-card-title">{tip.title}</strong>
+      </div>
+      <button
+        type="button"
+        class="nimbo-minimize"
+        data-nimbo-close
+        aria-label="Minimizar guía Nimbo+"
+      >
+        <ServiceIcon name="close" size={15} />
+      </button>
+    </div>
+
+    <p class="nimbo-card-msg">{tip.message}</p>
+
+    <div class="nimbo-card-actions">
+      <a
+        href={tip.ctaHref}
+        class="nimbo-cta"
+        target={tip.ctaHref.startsWith('http') ? '_blank' : undefined}
+        rel={tip.ctaHref.startsWith('http') ? 'noopener noreferrer' : undefined}
+      >
+        {tip.ctaLabel}
+        <ServiceIcon name="arrow-right" size={14} />
+      </a>
+      <a href="/nimbo" class="nimbo-profile-link">¿Quién es Nimbo+?</a>
+    </div>
+  </div>
+
+  <button
+    type="button"
+    class="nimbo-trigger"
+    aria-expanded="false"
+    aria-controls="nimbo-panel"
+    data-nimbo-toggle
+  >
+    <span class="nimbo-avatar">
+      <NimboIllustration pose={tip.pose} size={38} animated={false} />
+    </span>
+    <span class="nimbo-trigger-text">
+      <strong>Nimbo+</strong>
+      <small>Copiloto</small>
+    </span>
+  </button>
+</aside>
+
+<style>
+  .nimbo-dock {
+    position: fixed;
+    right: 1.15rem;
+    bottom: 1.15rem;
+    z-index: 80;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.6rem;
+    pointer-events: none;
+  }
+
+  .nimbo-card,
+  .nimbo-trigger {
+    pointer-events: auto;
+  }
+
+  .nimbo-card {
+    width: min(325px, calc(100vw - 2.3rem));
+    padding: 1rem 1.1rem;
+    border-radius: 14px;
+    background: #FFFFFF;
+    border: 1px solid #BFDBFE;
+    box-shadow: 0 18px 42px -10px rgba(10, 37, 64, 0.18);
+    animation: nimbo-pop 200ms var(--ease-out-expo);
+  }
+
+  @keyframes nimbo-pop {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .nimbo-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.45rem;
+  }
+
+  .nimbo-card-title-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .nimbo-live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent-cobalt);
+    flex-shrink: 0;
+  }
+
+  .nimbo-card-title {
+    font-family: var(--font-display);
+    font-size: 0.87rem;
+    font-weight: 700;
+    color: var(--sp-navy);
+  }
+
+  .nimbo-minimize {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 1px solid var(--border-subtle);
+    background: #F8FAFC;
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .nimbo-minimize:hover {
+    color: var(--accent-cobalt);
+    border-color: var(--accent-cobalt);
+  }
+
+  .nimbo-card-msg {
+    font-size: 0.84rem;
+    line-height: 1.52;
+    color: var(--text-secondary);
+    margin: 0 0 0.85rem 0;
+  }
+
+  .nimbo-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+
+  .nimbo-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.42rem 0.85rem;
+    border-radius: 8px;
+    background: var(--accent-cobalt);
+    color: #FFFFFF;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .nimbo-profile-link {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--accent-cobalt);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .nimbo-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    height: 50px;
+    padding: 0.35rem 0.95rem 0.35rem 0.45rem;
+    border-radius: var(--radius-pill);
+    background: var(--sp-navy);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    color: #FFFFFF;
+    box-shadow: 0 10px 26px rgba(10, 37, 64, 0.25);
+    cursor: pointer;
+    transition: transform var(--duration-fast) var(--ease-spring);
+  }
+
+  .nimbo-trigger:hover {
+    transform: translateY(-2px);
+  }
+
+  .nimbo-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(56, 189, 248, 0.14);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nimbo-trigger-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.1;
+  }
+
+  .nimbo-trigger-text strong {
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    color: #FFFFFF;
+  }
+
+  .nimbo-trigger-text small {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: #38BDF8;
+  }
+</style>

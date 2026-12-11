@@ -1,0 +1,224 @@
+---
+import ServiceIcon from '@/components/ui/ServiceIcon.astro';
+import { SERVICES } from '@/data/services';
+import { TECHNOLOGIES } from '@/data/technologies';
+import { EQUIPMENT_CATEGORIES } from '@/data/equipment';
+import { getAllSearchableFaqs } from '@/data/faqs';
+
+const searchItems = [
+  ...SERVICES.map((s) => ({
+    group: 'Solución',
+    title: `${s.number}. ${s.title}`,
+    subtitle: `${s.altitude} — ${s.promise}`,
+    keywords: `${s.shortTitle} ${s.modules.map((m) => m.title).join(' ')}`,
+    href: `/servicios/${s.slug}`,
+  })),
+  ...TECHNOLOGIES.map((t) => ({
+    group: 'Tecnología',
+    title: t.name,
+    subtitle: t.role,
+    keywords: `stack tecnologia ${t.name}`,
+    href: `/tecnologias#cat-${t.categoryCode}`,
+  })),
+  ...EQUIPMENT_CATEGORIES.map((e) => ({
+    group: 'Equipos',
+    title: e.title,
+    subtitle: e.idealFor,
+    keywords: `hardware equipos lenovo hp ${e.title}`,
+    href: `/equipos#${e.slug}`,
+  })),
+  ...getAllSearchableFaqs().map((f) => ({
+    group: 'Pregunta frecuente',
+    title: f.question,
+    subtitle: f.category,
+    keywords: f.answer,
+    href: f.href,
+  })),
+  {
+    group: 'Apartado',
+    title: 'Nosotros · Historia, misión y valores',
+    subtitle: 'Más de 60 clientes atendidos desde Ciudad de Guatemala',
+    keywords: 'mision valores sectores confidencialidad guatemala',
+    href: '/nosotros',
+  },
+  {
+    group: 'Apartado',
+    title: 'Conoce a Nimbo+ · Copiloto de la nube',
+    subtitle: 'Anatomía y los 6 estados de nuestro quetzal tecnológico',
+    keywords: 'nimbo mascota quetzal copiloto',
+    href: '/nimbo',
+  },
+  {
+    group: 'Contacto',
+    title: 'Solicitar cotización / Contacto directo',
+    subtitle: '+502 3011 5830 · ventas@softplusgt.com · Zona 10',
+    keywords: 'cotizar whatsapp telefono correo formulario precio',
+    href: '/contacto',
+  },
+];
+---
+
+<dialog class="cmd-dialog" id="command-modal" aria-label="Buscador rápido de SoftPlus GT">
+  <div class="cmd-box">
+    <div class="cmd-input-row">
+      <ServiceIcon name="search" size={19} />
+      <input
+        type="search"
+        id="cmd-search-input"
+        placeholder="Busca una solución, tecnología (AWS, React, Docker), hardware o pregunta…"
+        autocomplete="off"
+        aria-label="Término de búsqueda"
+      />
+      <button type="button" class="cmd-close" data-close-search aria-label="Cerrar buscador">
+        Esc
+      </button>
+    </div>
+
+    <div class="cmd-results" id="cmd-results" role="listbox" aria-label="Resultados de búsqueda">
+      {searchItems.map((item, index) => (
+        <a
+          href={item.href}
+          class="cmd-item"
+          data-cmd-item
+          data-search={`${item.group} ${item.title} ${item.subtitle} ${item.keywords}`.toLowerCase()}
+          hidden={index >= 10}
+        >
+          <span class="cmd-item-main">
+            <span class="cmd-group">{item.group}</span>
+            <strong class="cmd-title">{item.title}</strong>
+            <small class="cmd-sub">{item.subtitle}</small>
+          </span>
+          <ServiceIcon name="arrow-right" size={16} />
+        </a>
+      ))}
+      <p class="cmd-empty" id="cmd-empty" hidden>
+        No encontramos coincidencias exactas. <a href="/contacto">Escríbenos directamente aquí →</a>
+      </p>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .cmd-dialog {
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    width: min(660px, calc(100vw - 1.5rem));
+    max-width: 660px;
+    margin: 9vh auto auto;
+    overflow: visible;
+  }
+
+  .cmd-dialog::backdrop {
+    background: rgba(10, 37, 64, 0.38);
+    backdrop-filter: blur(6px);
+  }
+
+  .cmd-box {
+    background: #FFFFFF;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+
+  .cmd-input-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.95rem 1.15rem;
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--accent-cobalt);
+  }
+
+  .cmd-input-row input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--sp-navy);
+    font-family: var(--font-sans);
+    font-size: 0.96rem;
+    outline: none;
+  }
+
+  .cmd-input-row input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .cmd-close {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    padding: 0.28rem 0.6rem;
+    border-radius: 7px;
+    background: #F1F5F9;
+    border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+
+  .cmd-results {
+    max-height: min(60vh, 420px);
+    overflow-y: auto;
+    padding: 0.6rem;
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  .cmd-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    color: var(--sp-navy);
+    transition: background var(--duration-fast) ease, border-color var(--duration-fast) ease;
+  }
+
+  .cmd-item:hover,
+  .cmd-item:focus-visible {
+    background: #EFF6FF;
+    border-color: #BFDBFE;
+  }
+
+  .cmd-item-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .cmd-group {
+    font-family: var(--font-mono);
+    font-size: 0.67rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent-cobalt);
+  }
+
+  .cmd-title {
+    font-family: var(--font-display);
+    font-size: 0.92rem;
+    color: var(--sp-navy);
+  }
+
+  .cmd-sub {
+    font-size: 0.79rem;
+    color: var(--text-muted);
+  }
+
+  .cmd-empty {
+    padding: 1.75rem 1rem;
+    text-align: center;
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+  }
+
+  .cmd-empty a {
+    color: var(--accent-cobalt);
+    font-weight: 600;
+  }
+</style>

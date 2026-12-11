@@ -1,0 +1,199 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ServiceIcon from '@/components/ui/ServiceIcon.astro';
+import { COMPANY_VALUES, WORK_PROCESS } from '@/data/site';
+
+const highlights = ['Orgullosamente guatemaltecos', 'Soluciones de vanguardia', 'Software, nube y soporte'];
+const valueIcons = ['gauge', 'shield', 'map-pin'];
+const stepIcons = ['mail', 'code', 'check', 'orbit'];
+const stepSummaries = [
+  'Cuéntanos sobre tu proyecto y tus objetivos.',
+  'Analizamos tu propuesta con el equipo técnico.',
+  'Recibe una propuesta detallada sin compromiso.',
+  'Comenzamos el desarrollo de tu solución.',
+];
+---
+
+<BaseLayout
+  title="Nosotros | SoftPlus GT"
+  description="Conoce al equipo guatemalteco de SoftPlus GT, nuestros valores y cómo llevamos tu proyecto de la idea a la implementación."
+  canonicalPath="/nosotros"
+  referenceLayout="internal"
+>
+  <div class="reference-page">
+    <div class="reference-container about">
+      <header class="reference-intro">
+        <span class="eyebrow">Sobre nosotros</span>
+        <h1>En SoftPlus GT, convertimos visiones en realidades digitales</h1>
+        <p>Desarrollamos soluciones tecnológicas que impulsan el crecimiento de tu empresa en Guatemala.</p>
+      </header>
+
+      <section class="mission" aria-labelledby="quienes-heading">
+        <div>
+          <h2 id="quienes-heading">Quiénes Somos</h2>
+          <h3>Nuestra Misión y Compromiso</h3>
+          <p>Somos un equipo guatemalteco de ingenieros, desarrolladores y consultores comprometidos con la evolución digital de las empresas del país. Creamos software a la medida, migramos sistemas a la nube y diseñamos infraestructura de alto rendimiento para optimizar operaciones y hacer crecer tu negocio.</p>
+          <ul class="highlights">
+            {highlights.map((highlight) => (
+              <li><span aria-hidden="true">✦</span> {highlight}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="mission-art">
+          <img src="/equipo-softplus.webp" alt="Dos profesionales estrechan las manos frente a un edificio de oficinas" width="560" height="560" />
+        </div>
+      </section>
+
+      <section class="about-block" aria-labelledby="valores-heading">
+        <h2 id="valores-heading">Nuestros Valores</h2>
+        <div class="values-grid">
+          {COMPANY_VALUES.map((value, index) => (
+            <article class="value-card">
+              <ServiceIcon name={valueIcons[index]} size={32} />
+              <h3>{value.title}</h3>
+              <p>{value.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="about-block" id="metodologia" aria-labelledby="proceso-heading">
+        <h2 id="proceso-heading">Nuestro Proceso de Trabajo</h2>
+        <ol class="process">
+          {WORK_PROCESS.map((step, index) => (
+            <li>
+              <div class="process-icon"><ServiceIcon name={stepIcons[index]} size={32} /></div>
+              <span class="step-number" aria-hidden="true">{step.number}</span>
+              <h3>{step.title}</h3>
+              <p>{stepSummaries[index]}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .about { padding-bottom: 2.5rem; }
+  .reference-intro { max-width: 43rem; }
+  .about h2 { font-size: clamp(1.25rem, 2.2vw, 1.5rem); margin-bottom: 1rem; }
+  .about h3 { font-size: 1rem; margin-bottom: 0.35rem; }
+  .about :is(.mission, .value-card, .process) p { margin-block: 0; }
+
+  .mission {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 1.5rem 2.2rem;
+  }
+
+  .highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding: 0;
+    margin: 0.9rem 0 0;
+    list-style: none;
+  }
+
+  .highlights li {
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-pill);
+    font-size: 0.78rem;
+  }
+
+  .highlights span { color: var(--accent-cobalt); }
+
+  .mission-art {
+    position: relative;
+    isolation: isolate;
+    justify-self: center;
+    display: grid;
+    place-items: center;
+    width: min(100%, 325px);
+    padding: 0.75rem 2.15rem;
+  }
+
+  .mission-art::before,
+  .mission-art::after {
+    position: absolute;
+    z-index: -1;
+    content: '';
+    border-radius: 1.25rem;
+    transform: skewX(-34deg);
+  }
+
+  .mission-art::before {
+    inset: 3% 28%;
+    background: var(--grad-brand-solid);
+  }
+
+  .mission-art::after {
+    inset: 12% 19%;
+    border-inline: 0.6rem solid var(--accent-sky-bright);
+    opacity: 0.55;
+  }
+
+  .mission-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 5px solid var(--bg-white);
+    border-radius: 50%;
+    box-shadow: var(--shadow-md);
+  }
+
+  .about-block { margin-top: clamp(1.8rem, 4vw, 3rem); }
+  .values-grid { display: grid; gap: 0.9rem; }
+
+  .value-card {
+    padding: 1.15rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    background: var(--bg-white);
+    box-shadow: var(--shadow-xs);
+  }
+
+  .value-card :global(svg) { color: var(--accent-sky); margin-bottom: 0.65rem; }
+  .value-card p, .process p { font-size: 0.875rem; line-height: 1.5; }
+
+  .process {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.3rem 0.9rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: center;
+  }
+
+  .process li { position: relative; }
+  .process-icon {
+    display: grid;
+    place-items: center;
+    color: var(--accent-sky);
+    margin-bottom: 0.25rem;
+  }
+  .step-number { color: var(--text-muted); font-size: 0.75rem; }
+  .process h3 { margin-top: 0.3rem; }
+  .process p { max-width: 23ch; margin-inline: auto; }
+
+  @media (min-width: 740px) {
+    .mission { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .values-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .process { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .process li:not(:last-child)::after {
+      position: absolute;
+      content: '';
+      top: 1rem;
+      left: calc(50% + 2rem);
+      right: calc(-50% + 1.1rem);
+      height: 1px;
+      background: var(--accent-cobalt);
+    }
+  }
+</style>

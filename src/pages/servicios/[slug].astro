@@ -1,0 +1,395 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/ui/Breadcrumb.astro';
+import ServiceIcon from '@/components/ui/ServiceIcon.astro';
+import FaqAccordion from '@/components/ui/FaqAccordion.astro';
+import CtaOrbitBanner from '@/components/sections/CtaOrbitBanner.astro';
+import { SERVICES, type ServiceItem } from '@/data/services';
+import { SITE_CONFIG } from '@/data/site';
+
+export function getStaticPaths() {
+  return SERVICES.map((service, index) => ({
+    params: { slug: service.slug },
+    props: {
+      service,
+      prevService: SERVICES[(index - 1 + SERVICES.length) % SERVICES.length],
+      nextService: SERVICES[(index + 1) % SERVICES.length],
+    },
+  }));
+}
+
+interface Props {
+  service: ServiceItem;
+  prevService: ServiceItem;
+  nextService: ServiceItem;
+}
+
+const { service, prevService, nextService } = Astro.props;
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: service.title,
+  description: service.summary,
+  provider: {
+    '@type': 'Organization',
+    name: SITE_CONFIG.legalName,
+    url: SITE_CONFIG.siteUrl,
+  },
+  areaServed: ['Guatemala', 'Centroamérica'],
+  url: new URL(`/servicios/${service.slug}`, SITE_CONFIG.siteUrl).toString(),
+};
+---
+
+<BaseLayout
+  title={`${service.title} | SoftPlus GT`}
+  description={`${service.promise} ${service.summary}`}
+  canonicalPath={`/servicios/${service.slug}`}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+
+  <!-- Service Hero -->
+  <section class="section page-intro">
+    <div class="container">
+      <Breadcrumb
+        items={[
+          { label: 'Soluciones', href: '/servicios' },
+          { label: service.shortTitle },
+        ]}
+      />
+
+      <div class="srv-hero">
+        <div class="srv-hero-copy" data-reveal>
+          <div class="eyebrow">
+            <span>SOLUCIÓN {service.number} · ALTITUD: {service.altitude}</span>
+          </div>
+
+          <h1 class="srv-title">{service.title}</h1>
+          <p class="srv-promise">“{service.promise}”</p>
+          <p class="srv-summary">{service.summary}</p>
+
+          <div class="srv-hero-ctas">
+            <a href={`/contacto?servicio=${service.slug}`} class="btn btn-primary">
+              Solicitar información
+              <ServiceIcon name="arrow-right" size={17} />
+            </a>
+            <a href="/servicios" class="btn btn-secondary">
+              Ver todas las soluciones
+            </a>
+          </div>
+        </div>
+
+        <!-- Expected Outcomes Card -->
+        <div class="srv-outcomes-panel surface-card" data-reveal="scale">
+          <span class="mono-tag">RESULTADOS ESPERADOS</span>
+          <div class="outcomes-stack">
+            {service.outcomes.map((item) => (
+              <div class="outcome-box">
+                <strong class="outcome-val text-gradient">{item.value}</strong>
+                <div class="outcome-copy">
+                  <span class="outcome-label">{item.label}</span>
+                  <small class="outcome-detail">{item.detail}</small>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Included Modules -->
+  <section class="section section-white" aria-labelledby="modulos-heading">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <div class="eyebrow">
+          <span>ALCANCE TÉCNICO · 4 MÓDULOS</span>
+        </div>
+        <h2 id="modulos-heading" class="section-title">
+          Qué incluye <span class="text-gradient">esta solución.</span>
+        </h2>
+        <p class="section-lead">
+          Puedes contratar la solución integral o iniciar por el módulo puntual que tu operación necesita destrabar hoy.
+        </p>
+      </div>
+
+      <div class="modules-grid">
+        {service.modules.map((mod, idx) => (
+          <article class="surface-card module-card" data-reveal style={`--reveal-delay: ${idx * 75}ms`}>
+            <div class="module-head">
+              <span class="module-num">{mod.code}</span>
+              <span class="module-icon"><ServiceIcon name={service.iconKey} size={19} /></span>
+            </div>
+            <h3>{mod.title}</h3>
+            <p>{mod.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-Stage Flight Plan -->
+  <section class="section" aria-labelledby="plan-vuelo-heading">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <div class="eyebrow">
+          <span>PLAN DE VUELO · METODOLOGÍA</span>
+        </div>
+        <h2 id="plan-vuelo-heading" class="section-title">
+          Cómo lo ejecutamos <span class="text-gradient">paso a paso.</span>
+        </h2>
+      </div>
+
+      <div class="flight-grid">
+        {service.flightPlan.map((stage, idx) => (
+          <article class="surface-card flight-step" data-reveal style={`--reveal-delay: ${idx * 80}ms`}>
+            <span class="mono-tag">ETAPA {stage.code}</span>
+            <h3>{stage.title}</h3>
+            <p>{stage.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Service-Specific FAQs -->
+  <section class="section section-muted" id="preguntas" aria-labelledby="srv-faq-heading">
+    <div class="container-narrow">
+      <div class="section-header section-header--center" data-reveal>
+        <div class="eyebrow">
+          <span>PREGUNTAS FRECUENTES · {service.shortTitle}</span>
+        </div>
+        <h2 id="srv-faq-heading" class="section-title">
+          Dudas habituales sobre <span class="text-gradient">{service.shortTitle.toLowerCase()}.</span>
+        </h2>
+      </div>
+
+      <div data-reveal>
+        <FaqAccordion items={service.faqs} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Cross-Navigation Between Currents -->
+  <section class="section" aria-label="Navegación entre servicios">
+    <div class="container">
+      <div class="sibling-nav">
+        <a href={`/servicios/${prevService.slug}`} class="surface-card sibling-link">
+          <span class="mono-tag">← SOLUCIÓN ANTERIOR ({prevService.number})</span>
+          <strong>{prevService.title}</strong>
+        </a>
+        <a href={`/servicios/${nextService.slug}`} class="surface-card sibling-link sibling-link--next">
+          <span class="mono-tag">SIGUIENTE SOLUCIÓN ({nextService.number}) →</span>
+          <strong>{nextService.title}</strong>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <CtaOrbitBanner
+    title={`¿Listo para iniciar en ${service.shortTitle.toLowerCase()}?`}
+    lead="Recibe un diagnóstico honesto y una propuesta formal por escrito con tiempos, entregables e inversión clara."
+    primaryLabel="Iniciar mi proyecto"
+    primaryHref={`/contacto?servicio=${service.slug}`}
+    secondaryLabel="Ver todas las soluciones"
+    secondaryHref="/servicios"
+  />
+</BaseLayout>
+
+<style>
+  .srv-hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    align-items: center;
+  }
+
+  @media (min-width: 980px) {
+    .srv-hero {
+      grid-template-columns: 1.2fr 0.85fr;
+    }
+  }
+
+  .srv-title {
+    font-size: var(--text-hero);
+    color: var(--sp-navy);
+    margin-bottom: 0.65rem;
+  }
+
+  .srv-promise {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 600;
+    color: var(--accent-cobalt);
+    margin-bottom: 0.9rem;
+  }
+
+  .srv-summary {
+    font-size: var(--text-lg);
+    max-width: 58ch;
+    margin-bottom: 1.65rem;
+  }
+
+  .srv-hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .srv-outcomes-panel {
+    padding: 1.65rem;
+    background: var(--bg-white);
+    border-color: #BFDBFE;
+  }
+
+  .outcomes-stack {
+    margin-top: 1rem;
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .outcome-box {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    padding: 0.95rem 1.1rem;
+    border-radius: 12px;
+    background: var(--bg-page);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .outcome-val {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 800;
+    min-width: 92px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .outcome-copy {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .outcome-label {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.94rem;
+    color: var(--sp-navy);
+  }
+
+  .outcome-detail {
+    font-size: 0.79rem;
+    color: var(--text-muted);
+  }
+
+  .modules-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  @media (min-width: 760px) {
+    .modules-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .module-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.85rem;
+  }
+
+  .module-num {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent-cobalt);
+    padding: 0.24rem 0.58rem;
+    border-radius: 8px;
+    background: var(--bg-ice);
+    border: 1px solid #BFDBFE;
+  }
+
+  .module-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--grad-icon-badge);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .module-card h3 {
+    font-size: 1.16rem;
+    color: var(--sp-navy);
+    margin-bottom: 0.45rem;
+  }
+
+  .module-card p {
+    margin: 0;
+    font-size: 0.92rem;
+  }
+
+  .flight-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  @media (min-width: 720px) {
+    .flight-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1080px) {
+    .flight-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .flight-step h3 {
+    margin-top: 0.5rem;
+    font-size: 1.12rem;
+    color: var(--sp-navy);
+  }
+
+  .flight-step p {
+    margin: 0;
+    font-size: 0.89rem;
+  }
+
+  .sibling-nav {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  @media (min-width: 760px) {
+    .sibling-nav {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .sibling-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.3rem 1.5rem;
+  }
+
+  .sibling-link strong {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--sp-navy);
+  }
+
+  .sibling-link--next {
+    text-align: right;
+  }
+</style>

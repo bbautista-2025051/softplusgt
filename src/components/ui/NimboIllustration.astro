@@ -1,0 +1,166 @@
+---
+import type { NimboPoseKey } from '@/data/nimbo';
+
+interface Props {
+  pose?: NimboPoseKey;
+  size?: number;
+  animated?: boolean;
+  class?: string;
+}
+
+const { pose = 'vuela', size = 200, animated = true, class: className = '' } = Astro.props;
+---
+
+<div class:list={['nimbo-art', animated && 'animate-float', className]} style={`width:${size}px; height:${size}px;`} data-pose={pose}>
+  <svg viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label={`Nimbo+ en estado ${pose}`}>
+    <defs>
+      <radialGradient id={`nb-aura-${pose}`} cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#06F0FF" stop-opacity="0.28" />
+        <stop offset="62%" stop-color="#2563EB" stop-opacity="0.1" />
+        <stop offset="100%" stop-color="#030712" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id={`nb-tail-${pose}`} x1="20" y1="120" x2="115" y2="195" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#06F0FF" />
+        <stop offset="55%" stop-color="#0EA5E9" />
+        <stop offset="100%" stop-color="#1E3A8A" />
+      </linearGradient>
+      <linearGradient id={`nb-cloud-${pose}`} x1="75" y1="45" x2="175" y2="175" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#F8FAFC" />
+        <stop offset="65%" stop-color="#CBD5E1" />
+        <stop offset="100%" stop-color="#94A3B8" />
+      </linearGradient>
+      <linearGradient id={`nb-armor-${pose}`} x1="92" y1="115" x2="155" y2="185" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#0F264A" />
+        <stop offset="100%" stop-color="#061024" />
+      </linearGradient>
+    </defs>
+
+    <!-- Ambient Halo -->
+    <circle cx="120" cy="124" r="102" fill={`url(#nb-aura-${pose})`} />
+    <circle cx="120" cy="124" r="82" stroke="#38BDF8" stroke-opacity="0.2" stroke-dasharray="4 7" />
+
+    <!-- Iridescent Quetzal Cloud Tail Feathers -->
+    <path
+      d="M95 148C62 152 34 136 18 112C38 122 65 126 98 134Z"
+      fill={`url(#nb-tail-${pose})`}
+      opacity="0.92"
+    />
+    <path
+      d="M98 156C64 168 38 164 18 148C42 151 68 148 100 143Z"
+      fill={`url(#nb-tail-${pose})`}
+      opacity="0.76"
+    />
+    <path
+      d="M104 162C78 184 52 190 32 182C54 178 78 169 105 153Z"
+      fill="#38BDF8"
+      opacity="0.55"
+    />
+    <circle cx="38" cy="126" r="2.5" fill="#06F0FF" />
+    <circle cx="52" cy="154" r="2" fill="#E0F2FE" />
+
+    <!-- Cloud Body & Armor -->
+    <ellipse cx="125" cy="152" rx="38" ry="42" fill={`url(#nb-cloud-${pose})`} />
+    <path
+      d="M101 138C101 124 112 116 126 116C140 116 151 124 151 138V165C151 178 140 188 126 188C112 188 101 178 101 165V138Z"
+      fill={`url(#nb-armor-${pose})`}
+      stroke="#38BDF8"
+      stroke-opacity="0.45"
+      stroke-width="1.8"
+    />
+
+    <!-- Glowing "+" Core on Chest -->
+    <path d="M126 141V163M115 152H137" stroke="#06F0FF" stroke-width="5.5" stroke-linecap="round" />
+    <path d="M126 143V161M117 152H135" stroke="#EAFCFF" stroke-width="2.4" stroke-linecap="round" />
+
+    <!-- Pose-specific Wings -->
+    {pose === 'vuela' && (
+      <g>
+        <path d="M92 135C64 114 54 90 66 78C80 86 95 104 104 126Z" fill={`url(#nb-cloud-${pose})`} stroke="#38BDF8" stroke-opacity="0.4" />
+        <path d="M158 135C186 112 200 90 190 76C174 86 160 104 150 126Z" fill={`url(#nb-cloud-${pose})`} stroke="#38BDF8" stroke-opacity="0.4" />
+      </g>
+    )}
+    {pose === 'senala' && (
+      <g>
+        <path d="M92 140C76 146 72 162 84 170C94 166 98 154 100 144Z" fill={`url(#nb-cloud-${pose})`} />
+        <path d="M156 132C184 118 206 114 214 122C204 134 182 142 154 146Z" fill={`url(#nb-cloud-${pose})`} stroke="#06F0FF" stroke-width="1.6" />
+        <circle cx="216" cy="121" r="4" fill="#06F0FF" />
+      </g>
+    )}
+    {pose === 'escudo' && (
+      <g>
+        <path d="M88 136C72 138 68 156 82 166C92 162 97 152 99 142Z" fill={`url(#nb-cloud-${pose})`} />
+        <path
+          d="M174 116L196 124V147C196 164 185 176 174 181C163 176 152 164 152 147V124L174 116Z"
+          fill="#071936"
+          stroke="#10B981"
+          stroke-width="2.6"
+        />
+        <path d="M167 148L172 153L182 142" stroke="#34D399" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    )}
+    {pose === 'piensa' && (
+      <g>
+        <path d="M94 138C76 142 74 160 88 168C96 164 100 152 101 142Z" fill={`url(#nb-cloud-${pose})`} />
+        <path d="M154 142C170 132 174 114 160 104C150 112 148 126 148 138Z" fill={`url(#nb-cloud-${pose})`} />
+        <circle cx="176" cy="70" r="4" fill="#38BDF8" opacity="0.7" />
+        <circle cx="188" cy="56" r="6" fill="#06F0FF" opacity="0.85" />
+      </g>
+    )}
+    {pose === 'celebra' && (
+      <g>
+        <path d="M92 130C68 102 64 78 76 70C90 80 98 102 103 122Z" fill={`url(#nb-cloud-${pose})`} />
+        <path d="M158 130C182 102 186 78 174 70C160 80 152 102 147 122Z" fill={`url(#nb-cloud-${pose})`} />
+        <path d="M62 56L66 64L74 68L66 72L62 80L58 72L50 68L58 64Z" fill="#06F0FF" />
+        <path d="M186 52L189 58L195 61L189 64L186 70L183 64L177 61L183 58Z" fill="#38BDF8" />
+      </g>
+    )}
+    {pose === 'saluda' && (
+      <g>
+        <path d="M92 140C76 146 74 162 86 170C95 165 99 154 100 144Z" fill={`url(#nb-cloud-${pose})`} />
+        <path d="M155 130C178 106 196 92 204 102C208 110 192 130 156 144Z" fill={`url(#nb-cloud-${pose})`} stroke="#38BDF8" stroke-opacity="0.5" />
+      </g>
+    )}
+
+    <!-- Cloud Head & Quetzal Crest -->
+    <path
+      d="M116 44C114 30 124 22 130 28C136 20 148 24 146 38C154 32 162 40 154 50Z"
+      fill="#38BDF8"
+    />
+    <circle cx="92" cy="86" r="20" fill={`url(#nb-cloud-${pose})`} />
+    <circle cx="158" cy="88" r="19" fill={`url(#nb-cloud-${pose})`} />
+    <circle cx="125" cy="82" r="36" fill={`url(#nb-cloud-${pose})`} />
+
+    <!-- Visor & Glowing Optical Eyes -->
+    <rect x="96" y="70" width="60" height="30" rx="15" fill="#081834" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.6" />
+    <circle cx="113" cy="85" r="9.5" fill="#06F0FF" opacity="0.25" />
+    <circle cx="113" cy="85" r="6.5" fill="#071328" stroke="#06F0FF" stroke-width="2.6" />
+    <circle cx="115" cy="83" r="2.2" fill="#FFFFFF" />
+
+    <circle cx="141" cy="85" r="9.5" fill="#06F0FF" opacity="0.25" />
+    <circle cx="141" cy="85" r="6.5" fill="#071328" stroke="#06F0FF" stroke-width="2.6" />
+    <circle cx="143" cy="83" r="2.2" fill="#FFFFFF" />
+
+    <!-- Beak -->
+    <path d="M122 93L133 93L127.5 103Z" fill="#1E3A5F" stroke="#7DD3FC" stroke-width="1.2" stroke-linejoin="round" />
+
+    <!-- Feet -->
+    <path d="M114 192V204M109 204H119" stroke="#38BDF8" stroke-width="2.8" stroke-linecap="round" />
+    <path d="M138 192V204M133 204H143" stroke="#38BDF8" stroke-width="2.8" stroke-linecap="round" />
+  </svg>
+</div>
+
+<style>
+  .nimbo-art {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    user-select: none;
+  }
+
+  .nimbo-art svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+</style>
