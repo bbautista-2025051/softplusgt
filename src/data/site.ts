@@ -48,7 +48,7 @@ export const SITE_CONFIG = {
   slogan: 'Transformamos tu idea en tecnología.',
   siteUrl: 'https://softplusgt.com',
   description:
-    'Software a la medida, infraestructura en la nube, ciberseguridad y equipo tecnológico para empresas de Guatemala y Centroamérica. Con Nimbo+ como copiloto.',
+    'Software a la medida, infraestructura en la nube, aplicaciones web, ciberseguridad, hardware y soluciones tecnológicas listas para implementar en empresas de Guatemala y Centroamérica. Con Nimbo+ como copiloto.',
   priceRange: '$$',
   currenciesAccepted: 'GTQ, USD',
   contact: {
@@ -59,12 +59,13 @@ export const SITE_CONFIG = {
     whatsappUrl:
       'https://wa.me/50230115830?text=Hola%20SoftPlus%20GT%2C%20vengo%20del%20sitio%20web%20y%20quiero%20conversar%20sobre%20un%20proyecto.',
     whatsappBase: 'https://wa.me/50230115830',
-    addressShort: 'Ciudad de Guatemala, Zona 10',
+    addressShort: 'Vía 4 1-00, Zona 4, Oficina 1003, Edificio TEC II',
     region: 'Guatemala, Centroamérica',
-    mapsUrl: 'https://maps.google.com/?q=Zona+10+Ciudad+de+Guatemala',
+    mapsUrl:
+      'https://maps.google.com/?q=V%C3%ADa+4+1-00+Zona+4+Oficina+1003+Edificio+TEC+II+Ciudad+de+Guatemala',
     coordinates: {
-      latitude: 14.5991,
-      longitude: -90.5137,
+      latitude: 14.624,
+      longitude: -90.5155,
     },
     schedule: 'Lunes a viernes, de 08:00 a 17:00 (GMT-6)',
     scheduleNote:
@@ -119,7 +120,7 @@ export const HERO_PHASES = [
       status: 'Sistemas listos para despegue',
       sla: '99.9% Disponibilidad objetivo',
       response: '< 24h Respuesta técnica',
-      location: 'Zona 10, Ciudad de Guatemala',
+      location: 'Zona 4, Ciudad de Guatemala',
     },
   },
   {

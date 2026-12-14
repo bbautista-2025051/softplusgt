@@ -7,12 +7,12 @@
   <div class="container hero-grid">
     <div class="hero-copy">
       <h1 id="hero-main-heading" class="hero-title">
-        Cada idea es el inicio de una gran transformación:
+        Cada venta es el inicio de una gran transformación:
         <span class="text-gradient hero-gradient-block">Tecnología y desarrollo a la medida</span>
       </h1>
 
       <p class="hero-lead">
-        Diseñamos software, plataformas e infraestructura en la nube a la medida para optimizar tus operaciones y hacer crecer tu negocio en Guatemala.
+        Diseñamos y desarrollamos software exclusivo, plataformas inteligentes y sistemas a la medida que potencian tus ventas, optimizan tus operaciones y escalan tu negocio.
       </p>
 
       <div class="hero-actions">
@@ -132,8 +132,8 @@
             </svg>
           </span>
           <div class="metric-badge-copy">
-            <strong>+60 Clientes</strong>
-            <small>Atendidos en Guatemala</small>
+            <strong>+500 Soluciones</strong>
+            <small>Desarrolladas con Éxito</small>
           </div>
         </div>
       </div>
@@ -157,6 +157,21 @@
     inset: 0;
     pointer-events: none;
     z-index: -1;
+  }
+
+  .hero-saas::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(37, 99, 235, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(37, 99, 235, 0.055) 1px, transparent 1px);
+    background-size: 46px 46px;
+    -webkit-mask-image: radial-gradient(ellipse at 66% 44%, #000 0%, transparent 72%);
+    mask-image: radial-gradient(ellipse at 66% 44%, #000 0%, transparent 72%);
+    opacity: 0.7;
   }
 
   .ambient-orb {

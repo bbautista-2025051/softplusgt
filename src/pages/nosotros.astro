@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ServiceIcon from '@/components/ui/ServiceIcon.astro';
+import PageCta from '@/components/sections/PageCta.astro';
 import { COMPANY_VALUES, WORK_PROCESS } from '@/data/site';
 
 const highlights = ['Orgullosamente guatemaltecos', 'Soluciones de vanguardia', 'Software, nube y soporte'];
@@ -22,70 +23,134 @@ const stepSummaries = [
 >
   <div class="reference-page">
     <div class="reference-container about">
-      <header class="reference-intro">
-        <span class="eyebrow">Sobre nosotros</span>
-        <h1>En SoftPlus GT, convertimos visiones en realidades digitales</h1>
-        <p>Desarrollamos soluciones tecnológicas que impulsan el crecimiento de tu empresa en Guatemala.</p>
-      </header>
+      <!-- Hero: copy + team image -->
+      <header class="about-hero">
+        <div class="about-hero-copy" data-reveal>
+          <span class="eyebrow">Sobre nosotros</span>
+          <h1>En SoftPlus GT convertimos <span class="text-gradient">visiones en realidades digitales</span></h1>
+          <p>
+            Somos un equipo guatemalteco de ingenieros, desarrolladores y consultores comprometidos con la evolución
+            digital de las empresas del país. Creamos software a la medida, migramos sistemas a la nube y diseñamos
+            infraestructura de alto rendimiento.
+          </p>
 
-      <section class="mission" aria-labelledby="quienes-heading">
-        <div>
-          <h2 id="quienes-heading">Quiénes Somos</h2>
-          <h3>Nuestra Misión y Compromiso</h3>
-          <p>Somos un equipo guatemalteco de ingenieros, desarrolladores y consultores comprometidos con la evolución digital de las empresas del país. Creamos software a la medida, migramos sistemas a la nube y diseñamos infraestructura de alto rendimiento para optimizar operaciones y hacer crecer tu negocio.</p>
           <ul class="highlights">
             {highlights.map((highlight) => (
               <li><span aria-hidden="true">✦</span> {highlight}</li>
             ))}
           </ul>
         </div>
-        <div class="mission-art">
-          <img src="/equipo-softplus.webp" alt="Dos profesionales estrechan las manos frente a un edificio de oficinas" width="560" height="560" />
-        </div>
-      </section>
 
+        <div class="about-hero-media" data-reveal="scale">
+          <img
+            src="/equipo-softplus.webp"
+            alt="Directivos de SoftPlus GT cerrando una alianza frente a un edificio corporativo"
+            width="560"
+            height="480"
+            loading="eager"
+          />
+        </div>
+      </header>
+
+      <!-- Values -->
       <section class="about-block" aria-labelledby="valores-heading">
-        <h2 id="valores-heading">Nuestros Valores</h2>
-        <div class="values-grid">
+        <header class="about-block-head" data-reveal>
+          <h2 id="valores-heading">Nuestros valores de ingeniería</h2>
+          <p>Los principios que guían cada decisión técnica y cada relación con nuestros clientes.</p>
+        </header>
+
+        <div class="value-list">
           {COMPANY_VALUES.map((value, index) => (
-            <article class="value-card">
-              <ServiceIcon name={valueIcons[index]} size={32} />
-              <h3>{value.title}</h3>
-              <p>{value.description}</p>
+            <article class="value-row" data-reveal style={`--reveal-delay: ${index * 70}ms`}>
+              <span class="value-icon" aria-hidden="true">
+                <ServiceIcon name={valueIcons[index]} size={24} />
+              </span>
+              <div class="value-copy">
+                <h3>{value.title}</h3>
+                <p>{value.description}</p>
+              </div>
+              <span class="value-number" aria-hidden="true">{value.number}</span>
             </article>
           ))}
         </div>
       </section>
 
+      <!-- Work process -->
       <section class="about-block" id="metodologia" aria-labelledby="proceso-heading">
-        <h2 id="proceso-heading">Nuestro Proceso de Trabajo</h2>
+        <header class="about-block-head" data-reveal>
+          <h2 id="proceso-heading">Nuestro proceso de trabajo</h2>
+          <p>Un camino claro, de la primera conversación al soporte posterior al lanzamiento.</p>
+        </header>
+
         <ol class="process">
           {WORK_PROCESS.map((step, index) => (
-            <li>
-              <div class="process-icon"><ServiceIcon name={stepIcons[index]} size={32} /></div>
-              <span class="step-number" aria-hidden="true">{step.number}</span>
+            <li class="process-card" data-reveal style={`--reveal-delay: ${index * 70}ms`}>
+              <div class="process-top">
+                <span class="process-icon"><ServiceIcon name={stepIcons[index]} size={22} /></span>
+                <span class="step-number" aria-hidden="true">{step.number}</span>
+              </div>
               <h3>{step.title}</h3>
               <p>{stepSummaries[index]}</p>
             </li>
           ))}
         </ol>
       </section>
+
+      <div class="about-cta">
+        <PageCta
+          id="nosotros-cta"
+          title="¿Qué te está frenando hoy?"
+          subtitle="Encontrémoslo juntos. Conversemos sobre tu operación."
+          primaryLabel="Hablemos de tu negocio"
+          primaryHref="/contacto"
+          secondaryLabel="Ver soluciones"
+          secondaryHref="/servicios"
+        />
+      </div>
     </div>
   </div>
 </BaseLayout>
 
 <style>
-  .about { padding-bottom: 2.5rem; }
-  .reference-intro { max-width: 43rem; }
-  .about h2 { font-size: clamp(1.25rem, 2.2vw, 1.5rem); margin-bottom: 1rem; }
-  .about h3 { font-size: 1rem; margin-bottom: 0.35rem; }
-  .about :is(.mission, .value-card, .process) p { margin-block: 0; }
+  .about { padding-bottom: 2.5rem; position: relative; }
 
-  .mission {
+  .about::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 26rem;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(37, 99, 235, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(37, 99, 235, 0.035) 1px, transparent 1px);
+    background-size: 42px 42px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000, transparent 74%);
+    mask-image: radial-gradient(ellipse at 50% 0%, #000, transparent 74%);
+  }
+
+  .about-hero {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
     align-items: center;
-    gap: 1.5rem 2.2rem;
+  }
+
+  .about-hero-copy h1 {
+    margin: 0.5rem 0 0.7rem;
+    font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    color: var(--sp-navy);
+    text-wrap: balance;
+  }
+
+  .about-hero-copy > p {
+    margin: 0;
+    max-width: 58ch;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--text-muted);
   }
 
   .highlights {
@@ -93,107 +158,240 @@ const stepSummaries = [
     flex-wrap: wrap;
     gap: 0.45rem;
     padding: 0;
-    margin: 0.9rem 0 0;
+    margin: 1rem 0 0;
     list-style: none;
   }
 
   .highlights li {
-    padding: 0.2rem 0.55rem;
+    padding: 0.22rem 0.6rem;
     border: 1px solid var(--border-medium);
     border-radius: var(--radius-pill);
     font-size: 0.78rem;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.6);
   }
 
   .highlights span { color: var(--accent-cobalt); }
 
-  .mission-art {
+  .about-hero-media {
     position: relative;
     isolation: isolate;
-    justify-self: center;
-    display: grid;
-    place-items: center;
-    width: min(100%, 325px);
-    padding: 0.75rem 2.15rem;
+    max-width: 420px;
+    margin-inline: auto;
+    width: 100%;
   }
 
-  .mission-art::before,
-  .mission-art::after {
-    position: absolute;
-    z-index: -1;
+  .about-hero-media::before {
     content: '';
-    border-radius: 1.25rem;
-    transform: skewX(-34deg);
-  }
-
-  .mission-art::before {
-    inset: 3% 28%;
+    position: absolute;
+    inset: 12% -0.6rem -0.6rem 12%;
+    z-index: -1;
+    border-radius: 18px;
     background: var(--grad-brand-solid);
+    opacity: 0.16;
+    transform: skewX(-6deg);
   }
 
-  .mission-art::after {
-    inset: 12% 19%;
-    border-inline: 0.6rem solid var(--accent-sky-bright);
-    opacity: 0.55;
-  }
-
-  .mission-art img {
+  .about-hero-media img {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 1;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
-    border: 5px solid var(--bg-white);
-    border-radius: 50%;
-    box-shadow: var(--shadow-md);
+    border-radius: 16px;
+    border: 5px solid #ffffff;
+    box-shadow: var(--shadow-lg);
   }
 
-  .about-block { margin-top: clamp(1.8rem, 4vw, 3rem); }
-  .values-grid { display: grid; gap: 0.9rem; }
+  .about-block { margin-top: clamp(2rem, 4vw, 3rem); }
 
-  .value-card {
-    padding: 1.15rem;
+  .about-block-head {
+    max-width: 38rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .about-block-head h2 {
+    margin: 0 0 0.35rem;
+    font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+    color: var(--sp-navy);
+    letter-spacing: -0.02em;
+  }
+
+  .about-block-head p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+
+  .value-list {
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .value-row {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.1rem 1.25rem;
     border: 1px solid var(--border-subtle);
-    border-radius: 10px;
+    border-radius: 12px;
     background: var(--bg-white);
     box-shadow: var(--shadow-xs);
+    overflow: hidden;
+    transition:
+      transform var(--duration-normal) var(--ease-out-expo),
+      border-color var(--duration-fast) ease,
+      box-shadow var(--duration-fast) ease;
   }
 
-  .value-card :global(svg) { color: var(--accent-sky); margin-bottom: 0.65rem; }
-  .value-card p, .process p { font-size: 0.875rem; line-height: 1.5; }
+  .value-row::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 3px;
+    background: var(--grad-brand);
+    opacity: 0;
+    transition: opacity var(--duration-fast) ease;
+  }
+
+  .value-row:hover {
+    transform: translateY(-2px);
+    border-color: #BFDBFE;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .value-row:hover::before { opacity: 1; }
+
+  .value-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid #DBEAFE;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #F8FBFF, #EFF6FF);
+    color: var(--accent-sky);
+    box-shadow: inset 0 1px 0 #FFFFFF;
+  }
+
+  .value-copy { flex: 1; min-width: 0; }
+
+  .value-copy h3 {
+    margin: 0 0 0.2rem;
+    font-size: 1rem;
+    color: var(--sp-navy);
+  }
+
+  .value-copy p {
+    margin: 0;
+    max-width: 74ch;
+    font-size: 0.86rem;
+    line-height: 1.55;
+    color: var(--text-muted);
+  }
+
+  .value-number {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+  }
 
   .process {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.3rem 0.9rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.8rem;
     list-style: none;
     padding: 0;
     margin: 0;
-    text-align: center;
   }
 
-  .process li { position: relative; }
-  .process-icon {
-    display: grid;
-    place-items: center;
-    color: var(--accent-sky);
-    margin-bottom: 0.25rem;
+  .process-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 1.15rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    background: var(--bg-white);
+    box-shadow: var(--shadow-xs);
+    transition:
+      transform var(--duration-normal) var(--ease-out-expo),
+      border-color var(--duration-fast) ease,
+      box-shadow var(--duration-fast) ease;
   }
-  .step-number { color: var(--text-muted); font-size: 0.75rem; }
-  .process h3 { margin-top: 0.3rem; }
-  .process p { max-width: 23ch; margin-inline: auto; }
+
+  .process-card:hover {
+    transform: translateY(-3px);
+    border-color: #BFDBFE;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .process-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.4rem;
+  }
+
+  .process-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #00C6E0 0%, #2563EB 100%);
+    color: #ffffff;
+    box-shadow: 0 8px 18px -10px rgba(37, 99, 235, 0.55);
+  }
+
+  .step-number {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--accent-cobalt);
+  }
+
+  .process-card h3 {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.32;
+    color: var(--sp-navy);
+  }
+
+  .process-card p {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--text-muted);
+  }
+
+  .about-cta {
+    margin-top: clamp(2rem, 4vw, 3rem);
+  }
 
   @media (min-width: 740px) {
-    .mission { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .values-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .process { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .process li:not(:last-child)::after {
-      position: absolute;
-      content: '';
-      top: 1rem;
-      left: calc(50% + 2rem);
-      right: calc(-50% + 1.1rem);
-      height: 1px;
-      background: var(--accent-cobalt);
+    .about-hero {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 2.5rem;
+    }
+
+    .process {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .process {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 </style>

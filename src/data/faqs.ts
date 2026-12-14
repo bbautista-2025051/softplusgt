@@ -20,7 +20,7 @@ export const HOME_FAQS: GeneralFaq[] = [
     category: 'Cobertura',
     question: '¿Dónde están y a quién atienden?',
     answer:
-      'Operamos desde Ciudad de Guatemala, Zona 10, y atendemos a empresas en toda Guatemala y Centroamérica, combinando sesiones presenciales cuando el proyecto lo requiere con operación y soporte remoto continuo.',
+      'Operamos desde Vía 4 1-00, Zona 4, Edificio TEC II, en Ciudad de Guatemala, y atendemos a empresas en toda Guatemala y Centroamérica, combinando sesiones presenciales cuando el proyecto lo requiere con operación y soporte remoto continuo.',
   },
   {
     id: 'costo-sistema-medida',

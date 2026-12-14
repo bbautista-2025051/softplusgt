@@ -9,58 +9,21 @@ const configuredApiEndpoint = import.meta.env.PUBLIC_CONTACT_API_URL || '';
 
 <BaseLayout
   title="Contacto y Cotización de Proyecto | SoftPlus GT"
-  description="Contáctanos en Ciudad de Guatemala, Zona 10 (+502 3011 5830 · ventas@softplusgt.com). Respondemos en menos de 24 horas con una propuesta clara y sin compromiso."
+  description="Contáctanos en Vía 4 1-00, Zona 4, Edificio TEC II, Ciudad de Guatemala (+502 3011 5830 · ventas@softplusgt.com). Respondemos en menos de 24 horas con una propuesta clara y sin compromiso."
   canonicalPath="/contacto"
   referenceLayout="internal"
 >
   <div class="reference-page">
     <header class="reference-container reference-intro">
       <span class="eyebrow">Contacto</span>
-      <h1>Hablemos de tu proyecto</h1>
+      <h1>Hablemos de tu negocio</h1>
       <p>Cuéntanos qué necesitas. Nuestro equipo técnico te responderá en menos de 24 horas con una propuesta sin compromiso.</p>
     </header>
   </div>
 
   <section class="section section-white contact-content" aria-labelledby="contact-form-heading">
     <div class="reference-container">
-      <!-- Direct Channels Strip -->
-      <div class="channels-grid" id="soporte">
-        <a href={SITE_CONFIG.contact.phoneHref} class="surface-card channel-card" data-reveal>
-          <span class="channel-icon"><ServiceIcon name="phone" size={21} /></span>
-          <div>
-            <span class="mono-tag">TELÉFONO DIRECTO</span>
-            <strong>{SITE_CONFIG.contact.phoneDisplay}</strong>
-            <small>{SITE_CONFIG.contact.schedule}</small>
-          </div>
-        </a>
-
-        <a href={SITE_CONFIG.contact.emailHref} class="surface-card channel-card" data-reveal style="--reveal-delay: 75ms">
-          <span class="channel-icon"><ServiceIcon name="mail" size={21} /></span>
-          <div>
-            <span class="mono-tag">CORREO ELECTRÓNICO</span>
-            <strong>{SITE_CONFIG.contact.email}</strong>
-            <small>Respuesta en menos de 24 horas</small>
-          </div>
-        </a>
-
-        <a
-          href={SITE_CONFIG.contact.whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="surface-card channel-card channel-card--wa"
-          data-reveal
-          style="--reveal-delay: 150ms"
-        >
-          <span class="channel-icon channel-icon--wa"><ServiceIcon name="whatsapp" size={21} /></span>
-          <div>
-            <span class="mono-tag">ATENCIÓN INMEDIATA</span>
-            <strong>WhatsApp directo</strong>
-            <small>Conversación ágil en horario de oficina</small>
-          </div>
-        </a>
-      </div>
-
-      <!-- Main Workspace: Form + Location & Workflow -->
+      <!-- Main Workspace: Form + Direct channels + Location -->
       <div class="contact-workspace">
         <!-- Smart Accessible Quote Form -->
         <form
@@ -135,7 +98,7 @@ const configuredApiEndpoint = import.meta.env.PUBLIC_CONTACT_API_URL || '';
             </div>
 
             <div class="field-group field-group--full" id="group-servicio">
-              <label for="servicio">Corriente o servicio de interés</label>
+              <label for="servicio">Servicio de interés</label>
               <select id="servicio" name="servicio">
                 {SERVICE_OPTIONS.map((opt) => (
                   <option value={opt.value} data-slug={opt.slug}>
@@ -197,8 +160,42 @@ const configuredApiEndpoint = import.meta.env.PUBLIC_CONTACT_API_URL || '';
           </div>
         </form>
 
-        <aside class="contact-sidebar">
-          <div class="surface-card sidebar-box" data-reveal>
+        <aside class="contact-sidebar" id="soporte">
+          <a href={SITE_CONFIG.contact.phoneHref} class="surface-card channel-card" data-reveal>
+            <span class="channel-icon"><ServiceIcon name="phone" size={21} /></span>
+            <div>
+              <span class="mono-tag">TELÉFONO DIRECTO</span>
+              <strong>{SITE_CONFIG.contact.phoneDisplay}</strong>
+              <small>{SITE_CONFIG.contact.schedule}</small>
+            </div>
+          </a>
+
+          <a href={SITE_CONFIG.contact.emailHref} class="surface-card channel-card" data-reveal style="--reveal-delay: 75ms">
+            <span class="channel-icon"><ServiceIcon name="mail" size={21} /></span>
+            <div>
+              <span class="mono-tag">CORREO ELECTRÓNICO</span>
+              <strong>{SITE_CONFIG.contact.email}</strong>
+              <small>Respuesta en menos de 24 horas</small>
+            </div>
+          </a>
+
+          <a
+            href={SITE_CONFIG.contact.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="surface-card channel-card channel-card--wa"
+            data-reveal
+            style="--reveal-delay: 150ms"
+          >
+            <span class="channel-icon channel-icon--wa"><ServiceIcon name="whatsapp" size={21} /></span>
+            <div>
+              <span class="mono-tag">ATENCIÓN INMEDIATA</span>
+              <strong>WhatsApp directo</strong>
+              <small>Conversación ágil en horario de oficina</small>
+            </div>
+          </a>
+
+          <div class="surface-card sidebar-box" data-reveal style="--reveal-delay: 225ms">
             <span class="mono-tag">UBICACIÓN Y HORARIO</span>
             <h3>{SITE_CONFIG.contact.addressShort}</h3>
             <p>{SITE_CONFIG.contact.region}</p>
@@ -214,7 +211,7 @@ const configuredApiEndpoint = import.meta.env.PUBLIC_CONTACT_API_URL || '';
               style="width: 100%; margin-top: 0.75rem;"
             >
               <ServiceIcon name="map-pin" size={16} />
-              Abrir Zona 10 en Google Maps
+              Abrir ubicación en Google Maps
             </a>
           </div>
         </aside>
@@ -334,24 +331,11 @@ const configuredApiEndpoint = import.meta.env.PUBLIC_CONTACT_API_URL || '';
     padding-block: clamp(1.5rem, 4vw, 3rem);
   }
 
-  .channels-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.1rem;
-    margin-bottom: 2.5rem;
-  }
-
-  @media (min-width: 860px) {
-    .channels-grid {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-
   .channel-card {
     display: flex;
     align-items: flex-start;
-    gap: 1rem;
-    padding: 1.35rem;
+    gap: 0.9rem;
+    padding: 1.05rem 1.1rem;
   }
 
   .channel-icon {
@@ -399,7 +383,7 @@ const configuredApiEndpoint = import.meta.env.PUBLIC_CONTACT_API_URL || '';
 
   @media (min-width: 1024px) {
     .contact-workspace {
-      grid-template-columns: 1.35fr 0.78fr;
+      grid-template-columns: 1.5fr 0.8fr;
     }
   }
 

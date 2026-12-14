@@ -6,8 +6,7 @@ import '@/styles/global.css';
 import '@/styles/animations.css';
 
 import { ClientRouter } from 'astro:transitions';
-import Header from '@/components/layout/Header.astro';
-import ReferenceHeader from '@/components/layout/ReferenceHeader.astro';
+import BubbleMenuNav from '@/components/layout/BubbleMenuNav.astro';
 import Footer from '@/components/layout/Footer.astro';
 import CommandModal from '@/components/layout/CommandModal.astro';
 import NimboDock from '@/components/layout/NimboDock.astro';
@@ -51,8 +50,9 @@ const orgSchema = {
   email: SITE_CONFIG.contact.email,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Zona 10',
+    streetAddress: SITE_CONFIG.contact.addressShort,
     addressLocality: 'Ciudad de Guatemala',
+    addressRegion: 'Guatemala',
     addressCountry: 'GT',
   },
   geo: {
@@ -108,11 +108,11 @@ const orgSchema = {
 
     <ClientRouter />
   </head>
-  <body class:list={[referenceLayout === 'home' && 'reference-home']}>
+  <body class:list={[referenceLayout === 'home' && 'reference-home', 'has-bubble-nav']}>
     <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
     <div class="flight-progress" id="flight-progress" aria-hidden="true"></div>
 
-    {referenceLayout ? <ReferenceHeader floating={referenceLayout === 'home'} /> : <Header />}
+    <BubbleMenuNav />
 
     <main id="contenido-principal">
       <slot />

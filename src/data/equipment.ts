@@ -73,6 +73,32 @@ export const EQUIPMENT_CATEGORIES: EquipmentCategory[] = [
       'Enlaces seguros entre sucursales y tus servicios alojados en la nube',
     ],
   },
+  {
+    code: '05',
+    slug: 'camaras-de-seguridad',
+    title: 'Cámaras de seguridad',
+    idealFor: 'Oficinas, bodegas, clínicas, comercios y proyectos residenciales',
+    description:
+      'Protege tus instalaciones con soluciones de videovigilancia confiables, escalables y de alto rendimiento, con monitoreo local o remoto.',
+    specs: [
+      'Venta e instalación de cámaras IP y analógicas',
+      'Mantenimiento preventivo y correctivo de cámaras',
+      'Soporte técnico y asesoría de cobertura',
+    ],
+  },
+  {
+    code: '06',
+    slug: 'energia-y-ups',
+    title: 'Energía y UPS',
+    idealFor: 'Servidores, equipos críticos y continuidad operativa',
+    description:
+      'Garantiza continuidad operativa y protección ante fallas eléctricas con unidades de poder ininterrumpido (UPS) dimensionadas para tu carga real.',
+    specs: [
+      'Venta de UPS y respaldo eléctrico',
+      'Instalación y configuración',
+      'Mantenimiento preventivo y correctivo',
+    ],
+  },
 ];
 
 export const EQUIPMENT_PILLARS: ReadinessPillar[] = [

@@ -1,189 +1,82 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import HeroFlightDeck from '@/components/sections/HeroFlightDeck.astro';
+import HomeChallenges from '@/components/sections/HomeChallenges.astro';
+import HomeStats from '@/components/sections/HomeStats.astro';
+import HomePartners from '@/components/sections/HomePartners.astro';
+import PrebuiltSolutions from '@/components/sections/PrebuiltSolutions.astro';
+import PageCta from '@/components/sections/PageCta.astro';
 import TechBrandLogos from '@/components/ui/TechBrandLogos.astro';
-import ServiceIcon from '@/components/ui/ServiceIcon.astro';
-import { TECHNOLOGIES, TECH_PARTNERS } from '@/data/technologies';
-
-const webAndData = TECHNOLOGIES
-  .filter(({ categoryCode }) => categoryCode === '01' || categoryCode === '02')
-  .map(({ name }) => name);
-const cloudAndMobile = TECHNOLOGIES
-  .filter(({ categoryCode }) => categoryCode === '03' || categoryCode === '04')
-  .map(({ name }) => name);
-const technologyRows = [
-  webAndData,
-  [...new Set([...cloudAndMobile, ...TECH_PARTNERS.map(({ name }) => name)])],
-];
+import { TECH_PARTNERS } from '@/data/technologies';
 ---
 
 <BaseLayout
   title="SoftPlus GT — Transformamos tu idea en tecnología | Software y Nube a la Medida"
-  description="Software a la medida, migración y gestión en la nube, ciberseguridad y equipo tecnológico empresarial en Ciudad de Guatemala. Con Nimbo+ como copiloto."
+  description="Software a la medida, nube, aplicaciones web, infraestructura y soluciones tecnológicas listas para implementar en Ciudad de Guatemala. Con Nimbo+ como copiloto."
   canonicalPath="/"
   referenceLayout="home"
 >
-  <!-- 1. Hero Section (Replicating Image 1 adapted to SoftPlus GT) -->
+  <!-- 1. Hero -->
   <HeroFlightDeck />
 
-  <!-- 2. "Sobre Nosotros — Ingeniería de Software y Soluciones a Medida" + 3 Gradient Icon Cards (Replicating Image 1) -->
-  <section class="section section-white home-about" aria-labelledby="sobre-nosotros-home">
-    <div class="container">
-      <h2 id="sobre-nosotros-home" class="about-band-title" data-reveal>
-        Sobre Nosotros — Ingeniería de Software y Soluciones a Medida
-      </h2>
+  <!-- 2. Cómo lo impulsamos -->
+  <HomeChallenges />
 
-      <div class="about-band-grid">
-        <div class="about-band-copy" data-reveal>
-          <p>Desarrollamos software a la medida para resolver los retos de cada empresa. Creamos aplicaciones web, modernizamos sistemas e integramos infraestructura en la nube.</p>
-          <p>Nuestro equipo de ingeniería diseña soluciones que simplifican tu operación y pueden crecer con tu negocio.</p>
-        </div>
+  <!-- 3. Banda de métricas e impacto -->
+  <HomeStats />
 
-        <div class="about-pillars-cards">
-          <a href="/servicios/software-a-medida" class="pillar-mini-card" data-reveal>
-            <span class="pillar-grad-icon" aria-hidden="true">
-              <ServiceIcon name="code" size={20} />
-            </span>
-            <strong>Software Personalizado</strong>
-          </a>
+  <!-- 4. Partners, no proveedores -->
+  <HomePartners />
 
-          <a href="/servicios/nube" class="pillar-mini-card" data-reveal style="--reveal-delay: 90ms">
-            <span class="pillar-grad-icon" aria-hidden="true">
-              <ServiceIcon name="cloud" size={20} />
-            </span>
-            <strong>Integraciones & Cloud</strong>
-          </a>
-
-          <a href="/servicios/gestion-cloud" class="pillar-mini-card" data-reveal style="--reveal-delay: 180ms">
-            <span class="pillar-grad-icon" aria-hidden="true">
-              <ServiceIcon name="shield" size={20} />
-            </span>
-            <strong>Arquitectura Escalable</strong>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. Brand / Technology Ecosystem Logo Strip (Replicating Image 1 bottom band with verified SoftPlus GT ecosystem) -->
+  <!-- 5. Ecosistema de marcas -->
   <section class="logos-band" aria-labelledby="marcas-heading">
     <div class="container">
       <div class="logos-band-head" data-reveal>
-        <h2 id="marcas-heading">Marcas, lenguajes y tecnologías que usamos</h2>
-        <p>Integramos plataformas líderes en proyectos de Guatemala y Centroamérica.</p>
+        <h2 id="marcas-heading">Marcas que confían en nuestra tecnología</h2>
+        <p>Colaboramos con líderes de la industria en toda la región.</p>
       </div>
 
-      <div class="logos-strip">
-        {technologyRows.map((brands, index) => (
-          <div class="logos-lane">
-            <div class:list={['logos-track', index === 1 && 'logos-track--reverse']}>
-              {[false, true].map((duplicate) => (
-                <ul class="logos-group" aria-hidden={duplicate ? 'true' : undefined}>
-                  {brands.map((brand) => (
-                    <li><TechBrandLogos brand={brand} /></li>
-                  ))}
-                </ul>
+      <div class="logos-marquee" data-reveal>
+        <div class="logos-track">
+          {[false, true].map((duplicate) => (
+            <ul class="logos-group" aria-hidden={duplicate ? 'true' : undefined}>
+              {TECH_PARTNERS.map((partner) => (
+                <li class="logo-partner-card">
+                  <TechBrandLogos brand={partner.name} />
+                </li>
               ))}
-            </div>
-          </div>
-        ))}
+            </ul>
+          ))}
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- 6. Catálogo de soluciones listas para implementar -->
+  <PrebuiltSolutions showAllLink />
+  <!-- 7. CTA final -->
+  <div class="container home-cta">
+    <PageCta
+      id="home-cta"
+      title="¿Qué te está frenando hoy?"
+      subtitle="Encontrémoslo juntos. Conversemos sobre tu operación y detectemos la causa raíz."
+      primaryLabel="Hablemos de tu negocio"
+      primaryHref="/contacto"
+      secondaryLabel="Ver soluciones"
+      secondaryHref="/servicios"
+    />
+  </div>
 </BaseLayout>
 
 <style>
-  /* Replicating Image 1's "Sobre Nosotros" horizontal split */
-  .home-about { padding-block: clamp(1.65rem, 2.5vw, 2.2rem); }
-
-  .about-band-title {
-    font-size: clamp(1.25rem, 2vw, 1.45rem);
-    color: var(--sp-navy);
-    margin-bottom: 0.95rem;
+  .home-cta {
+    padding-block: clamp(2rem, 4vw, 3rem);
   }
 
-  .about-band-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2rem;
-    align-items: center;
-  }
-
-  @media (min-width: 980px) {
-    .about-band-grid {
-      grid-template-columns: 1.05fr 1fr;
-      gap: 2.75rem;
-    }
-  }
-
-  .about-band-copy p {
-    font-size: 0.875rem;
-    color: var(--text-secondary);
-    line-height: 1.5;
-    margin-bottom: 0.55rem;
-  }
-
-  .about-band-copy p:last-child {
-    margin-bottom: 0;
-  }
-
-  .about-pillars-cards {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-
-  @media (min-width: 560px) {
-    .about-pillars-cards {
-      grid-template-columns: repeat(3, 1fr);
-    }
-  }
-
-  .pillar-mini-card {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 0.7rem;
-    padding: 0.85rem;
-    background: var(--bg-white);
-    border: 1px solid var(--border-subtle);
-    border-radius: 10px;
-    box-shadow: var(--shadow-xs);
-    transition: transform var(--duration-fast) var(--ease-spring), border-color var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
-  }
-
-  .pillar-mini-card:hover {
-    transform: translateY(-3px);
-    border-color: #93C5FD;
-    box-shadow: var(--shadow-md);
-  }
-
-  .pillar-grad-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 11px;
-    background: linear-gradient(135deg, #00C6E0 0%, #2563EB 100%);
-    color: #FFFFFF;
-    box-shadow: 0 6px 16px -4px rgba(14, 165, 233, 0.45);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .pillar-mini-card strong {
-    font-family: var(--font-display);
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--sp-navy);
-    line-height: 1.3;
-  }
-
-  /* Replicating Image 1's Muted Brand Logo Band */
+  /* Brand / Technology Ecosystem Logo Strip */
   .logos-band {
     padding-block: 2.15rem;
-    background: var(--bg-band-alt);
+    background: var(--bg-white);
     border-bottom: 1px solid var(--border-subtle);
   }
 
@@ -204,60 +97,95 @@ const technologyRows = [
     color: var(--text-muted);
   }
 
-  .logos-strip {
-    display: grid;
-    gap: 0.7rem;
-  }
-
-  .logos-lane {
+  .logos-marquee {
+    position: relative;
     overflow: hidden;
-    mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+    max-width: 1180px;
+    margin-inline: auto;
+    padding-block: 0.25rem;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
   }
 
   .logos-track {
     display: flex;
     width: max-content;
-    animation: brand-scroll 55s linear infinite;
-  }
-
-  .logos-track--reverse {
-    animation-direction: reverse;
-    animation-duration: 43s;
+    animation: marquee-right 38s linear infinite;
+    will-change: transform;
   }
 
   .logos-group {
     display: flex;
     align-items: center;
-    gap: 0.7rem;
-    padding: 0 0.7rem 0 0;
+    gap: 0.65rem;
+    padding: 0 0.325rem;
     margin: 0;
     list-style: none;
   }
 
-  .logos-group li {
+  .logo-partner-card {
     display: grid;
     place-items: center;
-    inline-size: 7.5rem;
-    min-block-size: 2.65rem;
+    inline-size: 12rem;
+    min-height: 3.75rem;
+    padding: 0.65rem 0.9rem;
+    background: rgba(255, 255, 255, 0.82);
     border: 1px solid var(--border-subtle);
-    border-radius: 8px;
-    background: var(--bg-white);
+    border-radius: 10px;
+    box-shadow: var(--shadow-xs);
+    transition:
+      transform var(--duration-fast) var(--ease-spring),
+      border-color var(--duration-fast) ease,
+      box-shadow var(--duration-fast) ease;
   }
 
-  @keyframes brand-scroll {
-    to { transform: translateX(-50%); }
+  .logo-partner-card:hover {
+    transform: translateY(-2px);
+    border-color: #BFDBFE;
+    box-shadow: var(--shadow-sm);
+  }
+
+  @keyframes marquee-right {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
+  }
+
+  .logos-marquee:hover .logos-track,
+  .logos-marquee:focus-within .logos-track {
+    animation-play-state: paused;
+  }
+
+  @media (max-width: 640px) {
+    .logo-partner-card {
+      inline-size: 9.5rem;
+      min-height: 3.25rem;
+    }
+
+    .logos-track {
+      animation-duration: 30s;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .logos-lane { mask-image: none; }
-    .logos-track, .logos-group {
-      width: 100%;
+    .logos-track {
       animation: none;
       flex-wrap: wrap;
+      width: 100%;
       justify-content: center;
-      padding: 0;
     }
-    .logos-group[aria-hidden='true'] { display: none; }
-  }
 
+    .logos-group {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .logos-group[aria-hidden='true'] {
+      display: none;
+    }
+
+    .logos-marquee {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+  }
 </style>

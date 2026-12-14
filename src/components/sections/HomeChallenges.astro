@@ -1,0 +1,220 @@
+---
+import ServiceIcon from '@/components/ui/ServiceIcon.astro';
+
+const challenges = [
+  {
+    code: '01',
+    icon: 'globe',
+    question: '¿Tu web no convierte?',
+    description:
+      'Recibe visitas pero no contactos comerciales. Diseñamos experiencias web enfocadas en generar oportunidades reales.',
+    href: '/servicios/aplicaciones-web',
+  },
+  {
+    code: '02',
+    icon: 'code',
+    question: '¿Tu operación depende de hojas de cálculo?',
+    description:
+      'Cada proceso vive en un archivo y en la memoria de una persona. Construimos software que ordena y centraliza tu operación.',
+    href: '/servicios/software-a-medida',
+  },
+  {
+    code: '03',
+    icon: 'cloud',
+    question: '¿Tu infraestructura te frena?',
+    description:
+      'Servidores lentos, caídas y respaldos sin verificar. Migramos tu operación a la nube con disponibilidad y monitoreo.',
+    href: '/servicios/nube',
+  },
+  {
+    code: '04',
+    icon: 'orbit',
+    question: '¿Procesos manuales que cuestan dinero?',
+    description:
+      'Tareas repetitivas, datos duplicados y reportes interminables. Automatizamos flujos para que tu equipo se enfoque en crecer.',
+    href: '/servicios/transformacion-digital',
+  },
+];
+---
+
+<section class="home-challenges" aria-labelledby="challenges-heading">
+  <div class="container">
+    <header class="challenges-head" data-reveal>
+      <span class="eyebrow">Cómo lo impulsamos</span>
+      <h2 id="challenges-heading">
+        Detectamos lo que frena tu negocio y lo convertimos en <span class="text-gradient">tecnología que impulsa</span>.
+      </h2>
+      <p>Cada solución parte de una pregunta concreta sobre tu operación. Estas son las que más nos repiten nuestros clientes.</p>
+    </header>
+
+    <div class="challenge-grid">
+      {challenges.map((challenge, index) => (
+        <a
+          class="challenge-card"
+          href={challenge.href}
+          data-reveal
+          style={`--reveal-delay: ${index * 70}ms`}
+        >
+          <div class="challenge-top">
+            <span class="challenge-icon" aria-hidden="true">
+              <ServiceIcon name={challenge.icon} size={22} />
+            </span>
+            <span class="challenge-code">{challenge.code}</span>
+          </div>
+
+          <h3>{challenge.question}</h3>
+          <p>{challenge.description}</p>
+
+          <span class="challenge-link">
+            Ver solución
+            <ServiceIcon name="arrow-right" size={15} />
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .home-challenges {
+    padding-block: clamp(2.6rem, 4.5vw, 3.75rem);
+    background: var(--bg-white);
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .challenges-head {
+    max-width: 48rem;
+    margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .challenges-head h2 {
+    margin: 0.35rem 0 0.55rem;
+    font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+    line-height: 1.18;
+    color: var(--sp-navy);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .challenges-head p {
+    margin: 0;
+    max-width: 56ch;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+
+  .challenge-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+
+  .challenge-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 1.2rem 1.25rem 1.1rem;
+    background: var(--bg-white);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    box-shadow: var(--shadow-xs);
+    color: inherit;
+    text-decoration: none;
+    overflow: hidden;
+    transition:
+      transform var(--duration-normal) var(--ease-out-expo),
+      border-color var(--duration-fast) ease,
+      box-shadow var(--duration-fast) ease;
+  }
+
+  .challenge-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: var(--grad-brand);
+    opacity: 0;
+    transition: opacity var(--duration-fast) ease;
+  }
+
+  .challenge-card:hover {
+    transform: translateY(-3px);
+    border-color: #BFDBFE;
+    box-shadow: var(--shadow-md);
+  }
+
+  .challenge-card:hover::before {
+    opacity: 1;
+  }
+
+  .challenge-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.35rem;
+  }
+
+  .challenge-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #00C6E0 0%, #2563EB 100%);
+    color: #ffffff;
+    box-shadow: 0 8px 18px -8px rgba(37, 99, 235, 0.55);
+  }
+
+  .challenge-code {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+  }
+
+  .challenge-card h3 {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.32;
+    color: var(--sp-navy);
+    letter-spacing: -0.012em;
+  }
+
+  .challenge-card p {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--text-muted);
+  }
+
+  .challenge-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    margin-top: auto;
+    padding-top: 0.7rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent-cobalt-dark);
+  }
+
+  .challenge-link :global(svg) {
+    transition: transform var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .challenge-card:hover .challenge-link :global(svg) {
+    transform: translateX(3px);
+  }
+
+  @media (min-width: 720px) {
+    .challenge-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+  }
+</style>

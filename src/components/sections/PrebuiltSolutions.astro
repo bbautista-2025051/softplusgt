@@ -1,0 +1,268 @@
+---
+import ServiceIcon from '@/components/ui/ServiceIcon.astro';
+import { PRODUCT_SOLUTIONS } from '@/data/products';
+
+interface Props {
+  innerClass?: string;
+  eyebrow?: string;
+  heading?: string;
+  lead?: string;
+  showAllLink?: boolean;
+}
+
+const {
+  innerClass = 'container',
+  eyebrow = 'Catálogo de productos',
+  heading = 'Soluciones tecnológicas listas para implementar',
+  lead = 'Despliegue inmediato con impacto empresarial. Productos probados que adaptamos a la operación real de tu empresa.',
+  showAllLink = false,
+} = Astro.props;
+---
+
+<section class="prebuilt-section" id="productos" aria-labelledby="productos-heading">
+  <div class={innerClass}>
+    <header class="prebuilt-head" data-reveal>
+      <span class="eyebrow">{eyebrow}</span>
+      <h2 id="productos-heading">{heading}</h2>
+      <p>{lead}</p>
+      {showAllLink && (
+        <a class="prebuilt-all" href="/servicios">
+          Ver todas las soluciones
+          <ServiceIcon name="arrow-right" size={16} />
+        </a>
+      )}
+    </header>
+
+    <div class="prebuilt-grid">
+      {PRODUCT_SOLUTIONS.map((product, index) => (
+        <article
+          class="prebuilt-card"
+          data-reveal
+          style={`--accent: ${product.accentColor}; --reveal-delay: ${index * 60}ms`}
+        >
+          <div class="prebuilt-card-top">
+            <span class="prebuilt-icon" aria-hidden="true">
+              <ServiceIcon name={product.iconKey} size={24} />
+            </span>
+            <span class="prebuilt-code">{product.code}</span>
+          </div>
+
+          <h3>{product.title}</h3>
+          <p class="prebuilt-tagline">{product.tagline}</p>
+          <p class="prebuilt-desc">{product.description}</p>
+
+          <ul class="prebuilt-features">
+            {product.features.map((feature) => (
+              <li>
+                <ServiceIcon name="check" size={14} />
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
+
+          <a class="prebuilt-link" href="/contacto">
+            Solicitar demo
+            <ServiceIcon name="arrow-right" size={15} />
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .prebuilt-section {
+    position: relative;
+    padding-block: clamp(2.4rem, 5vw, 4rem);
+    background: var(--bg-white);
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .prebuilt-head {
+    max-width: 46rem;
+    margin: 0 auto clamp(1.5rem, 3vw, 2.25rem);
+    text-align: center;
+  }
+
+  .prebuilt-head h2 {
+    margin: 0.35rem 0 0.45rem;
+    font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+    color: var(--sp-navy);
+    letter-spacing: -0.02em;
+  }
+
+  .prebuilt-head p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .prebuilt-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 0.7rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--accent-cobalt-dark);
+    text-decoration: none;
+  }
+
+  .prebuilt-all :global(svg) {
+    transition: transform var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .prebuilt-all:hover :global(svg) {
+    transform: translateX(3px);
+  }
+
+  .prebuilt-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .prebuilt-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 1.15rem;
+    background: var(--bg-white);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    box-shadow: var(--shadow-xs);
+    overflow: hidden;
+    transition:
+      transform var(--duration-normal) var(--ease-out-expo),
+      border-color var(--duration-fast) ease,
+      box-shadow var(--duration-fast) ease;
+  }
+
+  .prebuilt-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: var(--accent, var(--accent-cobalt));
+    opacity: 0.85;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--duration-normal) var(--ease-out-expo);
+  }
+
+  .prebuilt-card:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--accent, #2563eb) 35%, var(--border-subtle));
+    box-shadow: var(--shadow-md);
+  }
+
+  .prebuilt-card:hover::before {
+    transform: scaleX(1);
+  }
+
+  .prebuilt-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.15rem;
+  }
+
+  .prebuilt-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 11px;
+    color: #ffffff;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent, #2563eb) 78%, #ffffff), var(--accent, #2563eb));
+    box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--accent, #2563eb) 70%, transparent);
+  }
+
+  .prebuilt-code {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+  }
+
+  .prebuilt-card h3 {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--sp-navy);
+    letter-spacing: -0.01em;
+  }
+
+  .prebuilt-tagline {
+    margin: 0;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent, var(--accent-cobalt-dark));
+  }
+
+  .prebuilt-desc {
+    margin: 0 0 0.25rem;
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: var(--text-muted);
+  }
+
+  .prebuilt-features {
+    display: grid;
+    gap: 0.3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .prebuilt-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.4rem;
+    font-size: 0.79rem;
+    line-height: 1.45;
+    color: var(--text-secondary);
+  }
+
+  .prebuilt-features li :global(svg) {
+    flex-shrink: 0;
+    margin-top: 0.12rem;
+    color: var(--accent, var(--accent-cobalt));
+  }
+
+  .prebuilt-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: auto;
+    padding-top: 0.7rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent, var(--accent-cobalt-dark));
+    text-decoration: none;
+  }
+
+  .prebuilt-link :global(svg) {
+    transition: transform var(--duration-fast) var(--ease-out-expo);
+  }
+
+  .prebuilt-link:hover :global(svg) {
+    transform: translateX(3px);
+  }
+
+  @media (min-width: 620px) {
+    .prebuilt-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .prebuilt-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

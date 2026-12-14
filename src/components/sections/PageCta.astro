@@ -1,0 +1,122 @@
+---
+import ServiceIcon from '@/components/ui/ServiceIcon.astro';
+
+interface Props {
+  title: string;
+  subtitle?: string;
+  primaryLabel: string;
+  primaryHref: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+  id?: string;
+}
+
+const {
+  title,
+  subtitle,
+  primaryLabel,
+  primaryHref,
+  secondaryLabel,
+  secondaryHref,
+  id = 'page-cta',
+} = Astro.props;
+---
+
+<section class="page-cta" aria-labelledby={`${id}-title`}>
+  <div class="page-cta-glow" aria-hidden="true"></div>
+  <div class="page-cta-copy">
+    <h2 id={`${id}-title`}>{title}</h2>
+    {subtitle && <p>{subtitle}</p>}
+  </div>
+  <div class="page-cta-actions">
+    <a href={primaryHref} class="btn btn-primary">
+      {primaryLabel}
+      <ServiceIcon name="arrow-right" size={16} />
+    </a>
+    {secondaryLabel && secondaryHref && (
+      <a href={secondaryHref} class="btn btn-secondary">{secondaryLabel}</a>
+    )}
+  </div>
+</section>
+
+<style>
+  .page-cta {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.15rem 2rem;
+    overflow: hidden;
+    padding: clamp(1.25rem, 2.4vw, 1.75rem) clamp(1.25rem, 2.8vw, 2rem);
+    border: 1px solid #BFDBFE;
+    border-radius: 14px;
+    background:
+      linear-gradient(110deg, rgba(239, 246, 255, 0.96), rgba(224, 242, 254, 0.9)),
+      var(--bg-white);
+    box-shadow: var(--shadow-sm);
+    isolation: isolate;
+  }
+
+  .page-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(37, 99, 235, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(37, 99, 235, 0.05) 1px, transparent 1px);
+    background-size: 34px 34px;
+    -webkit-mask-image: linear-gradient(90deg, #000, transparent 72%);
+    mask-image: linear-gradient(90deg, #000, transparent 72%);
+  }
+
+  .page-cta-glow {
+    position: absolute;
+    right: -70px;
+    top: -110px;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.28), transparent 66%);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .page-cta-copy h2 {
+    margin: 0;
+    font-size: clamp(1.05rem, 1.7vw, 1.28rem);
+    color: var(--sp-navy);
+    letter-spacing: -0.02em;
+  }
+
+  .page-cta-copy p {
+    margin: 0.2rem 0 0;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+
+  .page-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .page-cta-actions .btn {
+    min-height: 40px;
+    padding: 0.5rem 1.05rem;
+    font-size: 0.84rem;
+  }
+
+  @media (min-width: 820px) {
+    .page-cta {
+      flex-wrap: nowrap;
+    }
+
+    .page-cta-actions {
+      flex-shrink: 0;
+    }
+  }
+</style>

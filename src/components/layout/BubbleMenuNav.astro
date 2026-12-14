@@ -1,0 +1,36 @@
+---
+import BubbleMenu from './BubbleMenu.jsx';
+import { MAIN_NAV } from '@/data/site';
+
+const accentColors = ['#2563EB', '#0EA5E9', '#4F46E5', '#D97706', '#059669', '#00B8D4', '#E11D48'];
+const hiddenHrefs = new Set(['/equipos', '/tecnologias', '/nimbo']);
+
+const items = [{ label: 'inicio', href: '/', ariaLabel: 'Inicio' }, ...MAIN_NAV]
+  .filter((item) => !hiddenHrefs.has(item.href))
+  .map((item, index) => ({
+    label: item.label.toLowerCase(),
+    href: item.href,
+    ariaLabel: item.label,
+    rotation: index % 2 === 0 ? -6 : 6,
+    hoverStyles: {
+      bgColor: accentColors[index % accentColors.length],
+      textColor: '#FFFFFF',
+    },
+  })
+);
+---
+
+<BubbleMenu
+  client:load
+  logo="/softplus-wordmark.svg"
+  logoHref="/"
+  items={items}
+  className="site-bubble-menu"
+  menuAriaLabel="Abrir menú de navegación"
+  menuBg="#FFFFFF"
+  menuContentColor="#0A2540"
+  useFixedPosition={true}
+  animationEase="back.out(1.5)"
+  animationDuration={0.5}
+  staggerDelay={0.09}
+/>

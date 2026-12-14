@@ -1,15 +1,42 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import HorizontalSolutionsList from '@/components/sections/HorizontalSolutionsList.astro';
+import PrebuiltSolutions from '@/components/sections/PrebuiltSolutions.astro';
+import PageCta from '@/components/sections/PageCta.astro';
 ---
 
 <BaseLayout
   title="Soluciones Tecnológicas Especializadas | SoftPlus GT"
-  description="Conoce las soluciones tecnológicas de SoftPlus GT en Guatemala: nube, software a medida, automatización e infraestructura empresarial."
+  description="Conoce las soluciones tecnológicas de SoftPlus GT en Guatemala: nube, software a medida, aplicaciones web, automatización e infraestructura empresarial."
   canonicalPath="/servicios"
   referenceLayout="internal"
 >
   <div class="reference-page">
     <HorizontalSolutionsList />
+
+    <PrebuiltSolutions
+      innerClass="reference-container"
+      eyebrow="Catálogo de productos"
+      heading="Soluciones tecnológicas listas para implementar"
+      lead="Despliegue inmediato con impacto empresarial. Elige un producto probado y lo adaptamos a los procesos de tu empresa."
+    />
+
+    <div class="reference-container solutions-cta">
+      <PageCta
+        id="soluciones-cta"
+        title="¿Qué te está frenando hoy?"
+        subtitle="Encontrémoslo juntos. Detectemos la causa raíz de tu operación."
+        primaryLabel="Hablemos de tu negocio"
+        primaryHref="/contacto"
+        secondaryLabel="Conocer metodología"
+        secondaryHref="/nosotros#metodologia"
+      />
+    </div>
   </div>
 </BaseLayout>
+
+<style>
+  .solutions-cta {
+    padding-bottom: clamp(2rem, 4vw, 3rem);
+  }
+</style>

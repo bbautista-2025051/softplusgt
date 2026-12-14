@@ -100,7 +100,7 @@ export const NIMBO_STATES: NimboState[] = [
     badge: 'Bienvenida & Contacto',
     context: 'Primer contacto y soporte cercano',
     description:
-      'Te recibe en la torre de control en Zona 10 o por canales digitales para conversar directamente con ingeniería en menos de 24 horas.',
+      'Te recibe en la torre de control en Zona 4 o por canales digitales para conversar directamente con ingeniería en menos de 24 horas.',
     quote: 'Cuéntanos qué quieres construir; te respondemos con una propuesta clara y por escrito.',
   },
 ];
@@ -192,7 +192,7 @@ export const NIMBO_ROUTE_TIPS: Record<string, { pose: NimboPoseKey; title: strin
   },
   '/contacto': {
     pose: 'saluda',
-    title: 'Torre de control Zona 10',
+    title: 'Torre de control Zona 4',
     message: 'Respondemos en menos de 24 h por escrito, o de inmediato por WhatsApp en horario hábil (GMT-6).',
     ctaLabel: 'WhatsApp directo',
     ctaHref: 'https://wa.me/50230115830?text=Hola%20SoftPlus%20GT%2C%20vengo%20del%20sitio%20web%20y%20quiero%20conversar%20sobre%20un%20proyecto.',
